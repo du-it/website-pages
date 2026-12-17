@@ -1,0 +1,2792 @@
+[
+  {
+    "_readme": [
+      "=== ANLEITUNG FÜR PROJEKT-KARTEN ===",
+      "",
+      "Jedes Projekt hat die folgenden Metadaten (in dieser Reihenfolge):",
+      "",
+      "1. id (Pflicht):",
+      "   Stabile, chronologisch fortlaufende Integer-ID (ältestes Projekt = 1).",
+      "   Wird für die Shortlist, Verlinkung und Sortierung genutzt. Nicht manuell ändern.",
+      "",
+      "2. zeitraum (Pflicht):",
+      "   Struktur: { \"von\": { \"jahr\": YYYY, \"monat\": MM }, \"bis\": { \"jahr\": YYYY, \"monat\": MM } | null }",
+      "   \"bis\": null bedeutet offenes Ende (\"seit ...\").",
+      "",
+      "3. kunde (Pflicht):",
+      "   Anzeigename des Endkunden. Reiner Name, ohne Projektnamen oder Dienstleister.",
+      "",
+      "4. clientId (Pflicht, ggf. null):",
+      "   Verweist auf die \"id\" eines Endkunden in clients.json.",
+      "   Dienstleister/Vermittler erscheinen NICHT in clients.json; siehe serviceProvider.",
+      "   null = kein Endkunde (Weiterbildung, Elternzeit, eigene Firma).",
+      "",
+      "5. serviceProvider (optional, Standard null):",
+      "   Name des Dienstleisters/Vermittlers, über den das Projekt zustande kam",
+      "   (z. B. \"T-Systems\", \"SPM\", \"Axom Software\"). null = kein Dienstleister.",
+      "   Wird derzeit in der UI nicht angezeigt, aber für spätere Auswertungen vorgehalten.",
+      "",
+      "6. projectName (optional, Standard \"\"):",
+      "   Projektname oder Produktname (z. B. \"SMI\", \"EOBR\", \"Schaufenster Niedersachsen\",",
+      "   \"JIRA2KPM\"). Kann leer bleiben, wenn das Projekt keinen eigenen Namen hat.",
+      "",
+      "7. aufgabe (Pflicht):",
+      "   Kurze Aufgabenbeschreibung (1–2 Sätze), erscheint als Titel der Projektkarte.",
+      "",
+      "8. beschreibung (Pflicht):",
+      "   Ausführliche Projektbeschreibung.",
+      "",
+      "9. icon (optional):",
+      "   FontAwesome-Klasse (z. B. \"fa-brands fa-java\") ODER Pfad zu einem eigenen",
+      "   Icon (z. B. \"/assets/tech-icons/my-icon.svg\"). Leer = Standard-Icon",
+      "   \"fa-solid fa-file-code\".",
+      "",
+      "10. techStack (optional):",
+      "    Objekt mit den Kategorien languages, frameworks, platforms, tools.",
+      "",
+      "11. vorgehensweise (optional):",
+      "    String oder Array von Strings (z. B. \"Scrum\", [\"Scrum\", \"Kanban\"]).",
+      "",
+      "12. teamgroesse (optional):",
+      "    Teamgröße als String (z. B. \"15\", \">100\").",
+      "",
+      "13. projektsprache (optional):",
+      "    Projektsprache (z. B. \"Deutsch\", \"Englisch\", \"Deutsch/Englisch\").",
+      "",
+      "14. position (optional):",
+      "    Rolle im Projekt (z. B. \"Developer\", \"Lead-Developer API-Team\").",
+      "",
+      "Hinweis: Feldnamen wie \"kunde\", \"aufgabe\", \"beschreibung\", \"vorgehensweise\",",
+      "\"teamgroesse\", \"projektsprache\", \"zeitraum\" sind bewusst deutsch, weil sie",
+      "die etablierte JSON-Struktur spiegeln. Eine Harmonisierung auf Englisch erfolgt",
+      "in einem separaten Refactor-Branch."
+    ]
+  },
+  {
+    "id": 60,
+    "zeitraum": {
+      "von": {
+        "jahr": 2026,
+        "monat": 4
+      },
+      "bis": {
+        "jahr": 2026,
+        "monat": 9
+      }
+    },
+    "kunde": "velpTEC",
+    "clientId": 51,
+    "serviceProvider": null,
+    "projectName": "",
+    "aufgabe": "Weiterbildung AI/Blockchain/Cloud-Spezialist (ABC-Specialist)",
+    "beschreibung": "Erweiterung meines langjährigen Java BE-Profils zum AI/Blockchain/Cloud-Spezialist. Python3 Programmierung, Cloud Computing, Kryptografie, Git / GitHub, Blockchain & DLT Programmierung, Praxisprojekt Blockchain & DLT, Prompt Engineering, AI-Programmierung",
+    "icon": "",
+    "tech-stack": {
+      "languages": [
+        "Python 3",
+        "Solidity"
+      ],
+      "frameworks": [
+        "hardhat"
+      ],
+      "platforms": [
+        "Docker",
+        "Kubernetes",
+        "Vagrant"
+      ],
+      "tools": [
+        "PyCharm",
+        "velpTEC Lernplattform"
+      ]
+    },
+    "vorgehensweise": "autodidaktisch, velpTEC Lern-Plattform",
+    "teamgroesse": "1",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 59,
+    "zeitraum": {
+      "von": {
+        "jahr": 2025,
+        "monat": 12
+      },
+      "bis": null
+    },
+    "kunde": "du-it",
+    "clientId": 49,
+    "serviceProvider": null,
+    "projectName": "",
+    "aufgabe": "Entwicklung von WordPress Plugins und meiner Webseite",
+    "beschreibung": "Erstellung der eigenen Web-Präsenz. Sowohl WordPress als auch die verfügbaren Plugins in der FREE Version sind funktional eingeschränkt. Die fehlende Funktionalität, die mir bei der Entwicklung meiner eigenen Webseite auffiel, soll durch diese Plugins XPro Layout Manager und Asset ngine erlangt werden. Dabei geht es um die Möglichkeit, die Inhalte von Webseiten in unterschiedlichen Layouts in wählbaren Designs (Themes) darstellen zu können, was eine unterschiedliche Darstellung der Webseite zu bestimmten Zeiten/Anlässen ermöglicht, wie bspw. Ostern, Weihnachten …und Kampagnen. Dabei geht es zum einen um den strukturellen Aufbau der Seite durch die Verwendung von Layouts (Layout Manager basierend auf XPro Theme Builder) durch Durations und zum anderen um die Darstellung durch die Verwendung von maßgeschneiderten von CSS- und Javascript-Assets und deren Verwaltung, sodass nicht ALLE angelegten, sondern nur die Design-/Theme-spezifischen Assets geladen werden.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Python",
+        "VBA",
+        "TypeScript",
+        "JavaScript",
+        "Tailwind",
+        "CSS",
+        "HTML",
+        "Solidity"
+      ],
+      "frameworks": [
+        "WordPress"
+      ],
+      "platforms": [],
+      "tools": [
+        "IntelliJ",
+        "Visual Studio Code",
+        "PhpStorm",
+        "Composer",
+        "XDebug",
+        "GitHub",
+        "Copilot",
+        "Gemini",
+        "ChatGPT"
+      ]
+    },
+    "vorgehensweise": "autodidaktisch",
+    "teamgroesse": "1",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 58,
+    "zeitraum": {
+      "von": {
+        "jahr": 2025,
+        "monat": 12
+      },
+      "bis": {
+        "jahr": 2026,
+        "monat": 4
+      }
+    },
+    "kunde": "E.On Grid Solutions GmbH",
+    "clientId": 50,
+    "serviceProvider": null,
+    "projectName": "",
+    "aufgabe": "Java Middleware Entwicklung",
+    "beschreibung": "Implementierung von Feature-Erweiterungen und Bugfixes im Customer Information Service im Rahmen der Migration auf Spring Boot 4. Beitrag zur Modernisierung der Anwendung durch Integration von Spring-Boot-basierten Authentifizierungsmechanismen (Bearer Token, Basic Auth etc.) zur Absicherung sensibler Endpunkte wie Actuator. Umsetzung der Verlagerung von Authentifizierungsverantwortlichkeiten vom Azure App Service in die Spring-Boot-Applikation gemäß architektonischen Vorgaben. Einsatz KI-gestützter Reverse-Engineering-Methoden im Kontext von Desaster Recovery zur Rekonstruktion von Systemartefakten und Generierung von Infrastructure-as-Code-Definitionen (Terraform, BMAD). Mitwirkung an Domain-Storytelling-Aktivitäten zur strukturierten Dokumentation von Legacy-Systemwissen in Jira.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 21",
+        "Java 25"
+      ],
+      "frameworks": [
+        "Spring Boot 3.x",
+        "Spring Boot 4"
+      ],
+      "platforms": [
+        "MS Azure",
+        "App Service"
+      ],
+      "tools": [
+        "GitHub Copilot",
+        "IntelliJ",
+        "Visual Studio Code",
+        "Jib",
+        "BMAD",
+        "IaC",
+        "Jira",
+        "Confluence",
+        "MS Teams",
+        "Azure Insights",
+        "OAuth2",
+        "Postman",
+        "Docker",
+        "Maven",
+        "GitLab",
+        "Artifactory jFrog"
+      ]
+    },
+    "vorgehensweise": "Scrum",
+    "teamgroesse": "20",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 57,
+    "zeitraum": {
+      "von": {
+        "jahr": 2025,
+        "monat": 1
+      },
+      "bis": {
+        "jahr": 2025,
+        "monat": 12
+      }
+    },
+    "kunde": "du-it",
+    "clientId": 49,
+    "serviceProvider": null,
+    "projectName": "",
+    "aufgabe": "Weiterbildung, persönliche Projekte und Trading:Autodidaktisches Selbststudium Python (Dataquest); Aufbau und operative Durchführung von Krypto Trading Strategien; Marktanalyse; Import von Trading CSVs in Steuertool (Blockpit) über VBA Skripte/Makros; Einstieg in KI: n8n, Webseitenerstellung",
+    "beschreibung": "Autodidaktisches Training: Dataquest Learning Path (Python / Data Analysis); abgeschlossene Module und PlattformZertifikate (siehe LinkedIn); Entwicklung und Ausführung Trading‑bezogener Workflows; Autodidaktisches Selbststudium in technischer ChartAnalyse (YouTube, Exchange-Kurse); Anwendung von ChartTools und Indikatoren zur Signalerkennung; Entwicklung von VBAMakros und Skripten zur Transformation von CSVExports von Krypto-Exchanges in das Importformat von Blockpit.io. Autodidaktisches Training: KI, n8n Technische Grundlagen von Blockchain und Distributed Ledger Technologien Erstellung von Smart Contracts mit Solidity Webseitenerstellung mit WordPress/Elementor",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Python",
+        "VBA",
+        "TypeScript",
+        "Solidity"
+      ],
+      "frameworks": [
+        "WordPress/Elementor"
+      ],
+      "platforms": [
+        "Docker",
+        "OpenAI",
+        "Ethereum Sepolia Network"
+      ],
+      "tools": [
+        "Jupyter Notebooks",
+        "TradingAPIs",
+        "Excel/CSV",
+        "TradingView",
+        "Exchange-spezifische Tools",
+        "n8n",
+        "Remix DIE",
+        "Etherscan"
+      ]
+    },
+    "vorgehensweise": "Iterative Entwicklung und Testing mit realen ExchangeExports",
+    "teamgroesse": "1",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 56,
+    "zeitraum": {
+      "von": {
+        "jahr": 2024,
+        "monat": 11
+      },
+      "bis": {
+        "jahr": 2024,
+        "monat": 12
+      }
+    },
+    "kunde": "Future Training & Consulting GmbH",
+    "clientId": 48,
+    "serviceProvider": null,
+    "projectName": "",
+    "aufgabe": "Vorbereitung/Lehrgang Zertifizierung zum Spring Certified Professional (2V0-72.22)",
+    "beschreibung": "Lehrgang mit Prüfung zum Spring Certified Professional.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java"
+      ],
+      "frameworks": [
+        "Spring Boot 3",
+        "Spring Framework 6"
+      ],
+      "platforms": [],
+      "tools": [
+        "IntelliJ"
+      ]
+    },
+    "vorgehensweise": "autodidaktisch",
+    "teamgroesse": "1",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 55,
+    "zeitraum": {
+      "von": {
+        "jahr": 2024,
+        "monat": 10
+      },
+      "bis": {
+        "jahr": 2024,
+        "monat": 11
+      }
+    },
+    "kunde": "Future Training & Consulting GmbH",
+    "clientId": 48,
+    "serviceProvider": null,
+    "projectName": "",
+    "aufgabe": "Vorbereitung/Lehrgang Zertifizierung zum OCP Java 17 (1Z0-829)",
+    "beschreibung": "Lehrgang mit Prüfung zum zertifizierten OCP Java 17 Programmierer.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 17"
+      ],
+      "frameworks": [],
+      "platforms": [],
+      "tools": [
+        "IntelliJ"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "1",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 54,
+    "zeitraum": {
+      "von": {
+        "jahr": 2023,
+        "monat": 4
+      },
+      "bis": {
+        "jahr": 2024,
+        "monat": 4
+      }
+    },
+    "kunde": "Vaillant Group",
+    "clientId": 47,
+    "serviceProvider": null,
+    "projectName": "",
+    "aufgabe": "Weiterentwicklung und Test des B2B PartnerNet.",
+    "beschreibung": "Das Internetangebot der Vaillant-Group gliedert sich in einen B2B und B2C Bereich. Das PartnerNet des B2B-Bereichs wird refaktoriert und optimiert. Dabei müssen länderspezifische Gegebenheiten berücksichtigt sowie REST-APIs/Schnittstellen und Middleware-Services entwickelt/angepasst werden. Analyse von Fehlverhalten der eigenen sowie der Umsysteme sowie Problematisierung mit Stakeholdern. DevOps-Tasks bzgl. Test-/Build-Automatisierung mit GitHub Actions. Planung/Schätzung von UserStories, Tasks, …Kaizen zur schrittweisen Verbesserung der Vorgehensweisen.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 11",
+        "Java 17"
+      ],
+      "frameworks": [
+        "Spring Boot 2.7.11",
+        "Spring Boot 3.1.1",
+        "Microservices"
+      ],
+      "platforms": [
+        "MS Azure BlobStorage",
+        "Kubernetes"
+      ],
+      "tools": [
+        "Copilot",
+        "GitHub/GitHub Actions",
+        "OpenApi 3.0",
+        "ELK",
+        "Azureit",
+        "MinIO",
+        "Swagger",
+        "Docker",
+        "Maven",
+        "Slack",
+        "Zoom",
+        "MS Teams",
+        "Jira",
+        "Confluence",
+        "Bitbucket",
+        "Salesforce",
+        "FirstSpirit",
+        "Jenkins",
+        "Terraform",
+        "Helm",
+        "Postman",
+        "IntelliJ",
+        "Git"
+      ]
+    },
+    "vorgehensweise": [
+      "Scrum",
+      "Pair programming"
+    ],
+    "teamgroesse": "15",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 53,
+    "zeitraum": {
+      "von": {
+        "jahr": 2021,
+        "monat": 11
+      },
+      "bis": {
+        "jahr": 2022,
+        "monat": 7
+      }
+    },
+    "kunde": "Toll Collect",
+    "clientId": 46,
+    "serviceProvider": "T-Systems",
+    "projectName": "",
+    "aufgabe": "Weiterentwicklung und Test DAP. IntP, BAGS, EPA.",
+    "beschreibung": "Der von der T-Systems entwickelte/betreute Bereich umfasst die Middleware-Komponenten DAP, IntP, EPA und BAGS, über deren APIs/Schnittstellen Daten und Dokumente bzgl. der für die Mauterhebung relevanten Informationen empfangen und weitergeleitet werden. Dabei werden unterschiedlichste Dokumente via SOAP ausgetauscht. Planung/Schätzung von UserStories, Tasks, …Kaizen zur schrittweisen Verbesserung der Vorgehensweisen.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 8",
+        "Java 11",
+        "Java 17",
+        "Python"
+      ],
+      "frameworks": [
+        "Spring Boot 2.3.1",
+        "SOAP",
+        "Apache Camel",
+        "Apache Wicket",
+        "Apache Karaf",
+        "CXF"
+      ],
+      "platforms": [
+        "Jboss",
+        "Red Hat Fuse",
+        "OpenShift"
+      ],
+      "tools": [
+        "OpenShift CLI",
+        "Ansible",
+        "Apache JMeter",
+        "XML",
+        "JSON",
+        "GitLab CI/CD",
+        "git-subrepo",
+        "SoapUI",
+        "Jolokia",
+        "Splunk",
+        "Prometheus",
+        "Thanos",
+        "Grafana",
+        "Artifactory jFrog",
+        "Oracle XE",
+        "SQL Developer",
+        "KeePass",
+        "Maven",
+        "WebEx",
+        "Jira",
+        "Confluence",
+        "IntelliJ",
+        "Git",
+        "SVN"
+      ]
+    },
+    "vorgehensweise": "Scrum",
+    "teamgroesse": "15",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 52,
+    "zeitraum": {
+      "von": {
+        "jahr": 2021,
+        "monat": 7
+      },
+      "bis": {
+        "jahr": 2022,
+        "monat": 10
+      }
+    },
+    "kunde": "TransnetBW",
+    "clientId": 45,
+    "serviceProvider": "ATOS Origin",
+    "projectName": "",
+    "aufgabe": "Redispatch 2.0:\nWeiterentwicklung und Test der REST-API für den Datenaustausch zwischen Marktpartnern.",
+    "beschreibung": "Die Kommunikation zwischen Marktpartnern im Energiesektor ist reguliert und muss entsprechenden Anforderungen, u.a. des Netzausbaubeschleunigungsgesetzes (NABEG), genügen. Die komplexen Verarbeitungs- und Kommunikationswege verwenden u.a. APIs/Schnittstellen wie: AWS S3 Buckets, AWS SQS, SFTP, REST, E-Mail zum Austausch gepackter und verschlüsselter Dateien (Mutual TLs, SSL, Trust-/KeyStore, ...). Beheben von Vulnerabilities im Code. Weiterentwicklung der REST API des Systems gem. der Vorgaben aus UserStories über Teamgrenzen hinweg.\nDevOps: Erstellung zweiwöchentlicher Releases. Planung/Schätzung von UserStories, Tasks, Spikes, …Kaizen zur schrittweisen Verbesserung der Vorgehensweisen.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 11",
+        "Java 17"
+      ],
+      "frameworks": [
+        "Spring Cloud",
+        "Spring Boot 2.6.9",
+        "Spring Actuator",
+        "REST",
+        "OpenApi 3.0"
+      ],
+      "platforms": [
+        "AWS S3",
+        "AWS SQS",
+        "Kubernetes",
+        "OpenShift",
+        "Cassandra"
+      ],
+      "tools": [
+        "Swagger",
+        "JSON",
+        "XML",
+        "Liquibase",
+        "ZooKeeper",
+        "Apache Kafka",
+        "Maven",
+        "Mockito",
+        "WireMock",
+        "LocalStack",
+        "aws-cli",
+        "Pact",
+        "Junit",
+        "AssertJ",
+        "RestAssured",
+        "Testcontainers",
+        "Jenkins",
+        "Teams",
+        "Jira",
+        "Confluence",
+        "bitbucket",
+        "SonarQube",
+        "IntelliJ",
+        "Git"
+      ]
+    },
+    "vorgehensweise": "Scrum, KANBAN",
+    "teamgroesse": "35",
+    "projektsprache": "Deutsch",
+    "position": "Developer/Lead-Developer API-Team"
+  },
+  {
+    "id": 51,
+    "zeitraum": {
+      "von": {
+        "jahr": 2021,
+        "monat": 7
+      },
+      "bis": {
+        "jahr": 2021,
+        "monat": 9
+      }
+    },
+    "kunde": "Brunata-Metrona GmbH",
+    "clientId": 44,
+    "serviceProvider": null,
+    "projectName": "",
+    "aufgabe": "Unterstützung bei der Weiterentwicklung der MDS Software.",
+    "beschreibung": "Messdaten von Sensoren zur Verbrauchsmessung werden digital in Fernwartung abgelesen. Anschließend müssen die Daten dekodiert, gemapped und letztendlich persistiert werden. Erstellung von Microservices für REST APIs mit Open Feign. Planung/Schätzung von UserStories, Tasks, Spikes, …Kaizen zur schrittweisen Verbesserung der Vorgehensweisen.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 15"
+      ],
+      "frameworks": [
+        "Spring Boot 2.4.3",
+        "Spring Cloud Open Feign",
+        "Caching Caffeine",
+        "Swagger",
+        "OpenApi 3.0"
+      ],
+      "platforms": [
+        "MongoDb"
+      ],
+      "tools": [
+        "JIRA",
+        "miro Retros",
+        "Gitlab",
+        "Gradle",
+        "CI/CD",
+        "Jenkins",
+        "JSON",
+        "Teams",
+        "Docker",
+        "Testcontainers",
+        "Junit",
+        "AssertJ",
+        "Mockito",
+        "WireMock",
+        "Checkstyle",
+        "Jib",
+        "IntelliJ",
+        "Git"
+      ]
+    },
+    "vorgehensweise": "Scrum",
+    "teamgroesse": "10",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 50,
+    "zeitraum": {
+      "von": {
+        "jahr": 2020,
+        "monat": 10
+      },
+      "bis": {
+        "jahr": 2020,
+        "monat": 12
+      }
+    },
+    "kunde": "forhims (USA)",
+    "clientId": 43,
+    "serviceProvider": "Axom Software GmbH",
+    "projectName": "Forhims (USA)",
+    "aufgabe": "Test und Weiterentwicklung des Electronic Medical Reporting (EMR) Systems.",
+    "beschreibung": "Im Rahmen einer Migration zur Überführung von Business-Logik aus der DB-Schicht in die Applikationsschicht für das EMR sind Bugs zu beheben sowie neue Features zu implementieren. Weiterhin ist in einem Greenfield-Projekt eine Applikation für Aufnahmefragebögen für Patienten zu implementieren.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 11",
+        "Kotlin 1.4.10"
+      ],
+      "frameworks": [
+        "Spring Boot 2.2.2",
+        "http4k",
+        "Exposed",
+        "Swagger",
+        "OpenApi 3.0"
+      ],
+      "platforms": [
+        "Amazon SQS",
+        "Aptible"
+      ],
+      "tools": [
+        "IntelliJ",
+        "JIRA",
+        "GitHub",
+        "Gradle",
+        "Maven",
+        "Circle CI",
+        "JSON",
+        "Slack",
+        "DataDog",
+        "ktlint",
+        "Junit",
+        "MockK",
+        "Mockito",
+        "Websockets",
+        "Git"
+      ]
+    },
+    "vorgehensweise": "Kanban",
+    "teamgroesse": "11",
+    "projektsprache": "Englisch",
+    "position": "Developer, Tester"
+  },
+  {
+    "id": 49,
+    "zeitraum": {
+      "von": {
+        "jahr": 2019,
+        "monat": 10
+      },
+      "bis": {
+        "jahr": 2020,
+        "monat": 4
+      }
+    },
+    "kunde": "Medici Living Group",
+    "clientId": 42,
+    "serviceProvider": null,
+    "projectName": "HubSpot Integration",
+    "aufgabe": "Implementierung von Microservices; HubSpot Integration",
+    "beschreibung": "Weiter-/Neuentwicklung von Features.Integration und automatische Synchronisierung des internen Backends mit dem verwendeten CRM „HubSpot“.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 12"
+      ],
+      "frameworks": [
+        "Spring Boot 2.0.6",
+        "HATEOAS",
+        "OAuth2",
+        "RabbitMQ",
+        "Swagger"
+      ],
+      "platforms": [
+        "Consul"
+      ],
+      "tools": [
+        "IntelliJ",
+        "JIRA",
+        "Confluence",
+        "Bitbucket",
+        "Maven",
+        "CI/CD",
+        "Jenkins",
+        "Postman",
+        "Slack",
+        "HubSpot API",
+        "JSON",
+        "webhook",
+        "Junit",
+        "Mockito",
+        "Git"
+      ]
+    },
+    "vorgehensweise": "Kanban",
+    "teamgroesse": "5",
+    "projektsprache": "Englisch",
+    "position": "Developer, Integrator, Tester"
+  },
+  {
+    "id": 48,
+    "zeitraum": {
+      "von": {
+        "jahr": 2019,
+        "monat": 6
+      },
+      "bis": {
+        "jahr": 2019,
+        "monat": 8
+      }
+    },
+    "kunde": "Vattenfall",
+    "clientId": 41,
+    "serviceProvider": null,
+    "projectName": "Various Portals",
+    "aufgabe": "Implementierung von Features für Vattenfall Portale",
+    "beschreibung": "Weiterentwicklung und Fehlerbehebung der Vattenfall Portale.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 8"
+      ],
+      "frameworks": [
+        "Spring Boot 1.5.2",
+        "Thymeleaf",
+        "Hibernate",
+        "MapStruct"
+      ],
+      "platforms": [
+        "Docker",
+        "Kubernetes"
+      ],
+      "tools": [
+        "IntelliJ",
+        "JIRA",
+        "Confluence",
+        "Bitbucket",
+        "Maven",
+        "Oracle SQL Developer",
+        "Teams",
+        "Junit",
+        "YAML",
+        "CI/CD",
+        "Jenkins",
+        "Git"
+      ]
+    },
+    "vorgehensweise": "Kanban",
+    "teamgroesse": "4",
+    "projektsprache": "Deutsch",
+    "position": "Developer, Tester"
+  },
+  {
+    "id": 47,
+    "zeitraum": {
+      "von": {
+        "jahr": 2019,
+        "monat": 4
+      },
+      "bis": {
+        "jahr": 2019,
+        "monat": 5
+      }
+    },
+    "kunde": "GVL",
+    "clientId": 40,
+    "serviceProvider": null,
+    "projectName": "Produktdatenverarbeitung",
+    "aufgabe": "Implementierung von Workern für ein mehrstufiges Matching",
+    "beschreibung": "Mitentwicklung eines Präprozessors (Worker) zur Verarbeitung und Persistierung von angelieferten Rohdaten für die Abrechnung von Leistungsrechten in einer Microservice-Architektur unter Einbindung von Camunda.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 8"
+      ],
+      "frameworks": [
+        "Spring Boot 2.1.3",
+        "Spring Data",
+        "Camunda BPM",
+        "Microservices"
+      ],
+      "platforms": [
+        "Docker"
+      ],
+      "tools": [
+        "IntelliJ",
+        "JIRA",
+        "Confluence",
+        "Maven",
+        "gitlab",
+        "JUnit",
+        "Mockito",
+        "CI/CD",
+        "Jenkins",
+        "Git"
+      ]
+    },
+    "vorgehensweise": "Scrum",
+    "teamgroesse": "7",
+    "projektsprache": "Deutsch",
+    "position": "Developer, Tester"
+  },
+  {
+    "id": 46,
+    "zeitraum": {
+      "von": {
+        "jahr": 2018,
+        "monat": 12
+      },
+      "bis": {
+        "jahr": 2019,
+        "monat": 3
+      }
+    },
+    "kunde": "Siemens",
+    "clientId": 15,
+    "serviceProvider": null,
+    "projectName": "ConfigTool SiSHIP",
+    "aufgabe": "Entwicklung eines Konfigurationstool zum Einlesen von CSV-Dateien;Migration von Jazz nach JIRA",
+    "beschreibung": "Ingenieuren soll ein Tool an die Hand gegeben werden, mit dem diese für das Backend CSV Dateien einlesen, editieren und speichern können. Das Tool unterstützt dabei durch Verwendung diverser Validierungsregeln.Bislang wurde Jazz als Collaboration-Tool verwendet. Die dort angesammelten Daten sollen nach JIRA migriert werden, wozu in Python ein Script erstellt werden soll.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "C#",
+        "Python 3.7.2"
+      ],
+      "frameworks": [
+        "WPF",
+        "XAML"
+      ],
+      "platforms": [],
+      "tools": [
+        "VisualStudio",
+        "Circuit",
+        "Jazz",
+        "JIRA",
+        "Git"
+      ]
+    },
+    "vorgehensweise": "Scrum",
+    "teamgroesse": "7",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 45,
+    "zeitraum": {
+      "von": {
+        "jahr": 2018,
+        "monat": 7
+      },
+      "bis": {
+        "jahr": 2018,
+        "monat": 10
+      }
+    },
+    "kunde": "Zalando",
+    "clientId": 39,
+    "serviceProvider": null,
+    "projectName": "Process-Template_Engine",
+    "aufgabe": "Process-Template-Engine (PTE) Optimierung",
+    "beschreibung": "In einer Mikroservice-Architektur sind diverse Anpassungen und Neuentwicklungen vorzunehmen.PTE: - Beseitigung nicht mehr benötigter Event-Attribute- Resilience: Zwischenspeicherung empfangener Events vor der Verarbeitung, um das Risiko des Datenverlustes bei Auftreten eines Fehlers auszuschließen",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.8"
+      ],
+      "frameworks": [
+        "SpringBoot 1.4.1"
+      ],
+      "platforms": [
+        "Docker",
+        "Postgres 10"
+      ],
+      "tools": [
+        "IntelliJ",
+        "Maven",
+        "JUnit",
+        "Mockito",
+        "YAML",
+        "Developer Console (Zalando Tool)",
+        "HipChat",
+        "Hangouts",
+        "dbVisualizer",
+        "pgAdmin4",
+        "Git"
+      ]
+    },
+    "vorgehensweise": "Scrum",
+    "teamgroesse": "7",
+    "projektsprache": "Englisch",
+    "position": "Developer, Tester"
+  },
+  {
+    "id": 44,
+    "zeitraum": {
+      "von": {
+        "jahr": 2018,
+        "monat": 7
+      },
+      "bis": {
+        "jahr": 2018,
+        "monat": 8
+      }
+    },
+    "kunde": "OTTO",
+    "clientId": 38,
+    "serviceProvider": null,
+    "projectName": "DACAPO",
+    "aufgabe": "Erweiterung des DACAPO Tools",
+    "beschreibung": "Das Tool DACAPO ist gesetzlichen Anforderungen anzupassen, wobei bestimmte Kennziffern für bestimmte User (nicht) sichtbar gemacht werden müssen.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.8"
+      ],
+      "frameworks": [
+        "JEE (JSF / PrimeFaces)"
+      ],
+      "platforms": [
+        "Tomcat"
+      ],
+      "tools": [
+        "Eclipse",
+        "Maven",
+        "Git"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "3",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 43,
+    "zeitraum": {
+      "von": {
+        "jahr": 2018,
+        "monat": 2
+      },
+      "bis": {
+        "jahr": 2018,
+        "monat": 5
+      }
+    },
+    "kunde": "]init[",
+    "clientId": 37,
+    "serviceProvider": null,
+    "projectName": "DIN Beuth",
+    "aufgabe": "Relaunch der DIN Beuth Website",
+    "beschreibung": "Es sind Anpassungen an den CoreMedia-Templates für den Relaunch der Website vorzunehmen, inkl. Einstellungen im CMS selbst.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.7",
+        "SASS",
+        "CSS"
+      ],
+      "frameworks": [
+        "CoreMedia 7",
+        "Freemarker"
+      ],
+      "platforms": [],
+      "tools": [
+        "Eclipse",
+        "IDEA IntelliJ",
+        "SVN"
+      ]
+    },
+    "vorgehensweise": "Scrum",
+    "teamgroesse": "9",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 42,
+    "zeitraum": {
+      "von": {
+        "jahr": 2018,
+        "monat": 2
+      },
+      "bis": {
+        "jahr": 2018,
+        "monat": 4
+      }
+    },
+    "kunde": "ETC Transport Consultants",
+    "clientId": 36,
+    "serviceProvider": null,
+    "projectName": "ConnectionPool",
+    "aufgabe": "Analyse und Evaluierung eines ConnectionPools für die Applikationslandschaft",
+    "beschreibung": "Die Anwendungen bei ETC verbinden sich bislang direkt per JDBC gegen ihre Datenbank(en) oder sind Webanwendungen, die im Tomcat laufen und den Tomcat JDBC ConnectionPool verwenden. Somit sind aber Nicht-Webanwendungen vom Connectionpooling ausgeschlossen. Es soll analysiert werden, welche ConnectionPooling-Lösungen es gibt, welche Lösung für die ETC geeignet ist und dieser dann verwendet werden. Weiterhin soll ein Monitoring des ConnectionPools gewährleistet sein. Zuvor ist eine SWOT-Analyse existierender Connectionpools durchzuführen.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.8"
+      ],
+      "frameworks": [
+        "Hikari CP",
+        "TDD",
+        "Junit"
+      ],
+      "platforms": [],
+      "tools": [
+        "Eclipse",
+        "Git"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "2",
+    "projektsprache": "Deutsch",
+    "position": "Analyst, Developer"
+  },
+  {
+    "id": 41,
+    "zeitraum": {
+      "von": {
+        "jahr": 2017,
+        "monat": 12
+      },
+      "bis": {
+        "jahr": 2018,
+        "monat": 7
+      }
+    },
+    "kunde": "VW Nutzfahrzeuge",
+    "clientId": 35,
+    "serviceProvider": null,
+    "projectName": "JIRA2KPM",
+    "aufgabe": "Synchronisation der JIRA-Tickets mit dem konzerneigenen KPM-Tool",
+    "beschreibung": "Durch die Zusammenarbeit mehrerer Teams, die unterschiedliche Ticketing-Systeme verwenden, ist eine Synchronisation der beiden Tools notwendig. Tickets aus JIRA müssen (REST API/Schnittstelle) exportiert und in KPM (SOAP API/Schnittstelle) importiert werden und umgekehrt. Dabei muss ein Mapping der jeweils verwendeten Felder (JIRA / KPM) erfolgen.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.8"
+      ],
+      "frameworks": [
+        "JEE (JAX-WS)",
+        "SOAP",
+        "WSDL",
+        "SpringBoot 1.5.10",
+        "Logback"
+      ],
+      "platforms": [],
+      "tools": [
+        "Eclipse",
+        "Maven",
+        "JSON",
+        "JIRA",
+        "Confluence",
+        "TDD",
+        "Junit",
+        "Mockito",
+        "PowerMockito",
+        "KPM",
+        "Postman",
+        "Slack",
+        "Git"
+      ]
+    },
+    "vorgehensweise": "Scrum",
+    "teamgroesse": "3",
+    "projektsprache": "Deutsch/Englisch",
+    "position": "Developer, Tester"
+  },
+  {
+    "id": 40,
+    "zeitraum": {
+      "von": {
+        "jahr": 2017,
+        "monat": 2
+      },
+      "bis": {
+        "jahr": 2017,
+        "monat": 11
+      }
+    },
+    "kunde": "Postcon",
+    "clientId": 34,
+    "serviceProvider": null,
+    "projectName": "Tool Transition und Migration",
+    "aufgabe": "Transition der Postcon-Tools von Hannover nach Berlin",
+    "beschreibung": "Bislang wurden die selbst entwickelten Tool der Postcon in Hannover betreut. Diese sollen nach Berlin überführt und dort weiter/neu entwickelt werden. Zudem werden die Tools dabei von SVN auf Git sowie von NetBeans auf Maven-Projekte und dabei ggf. nach Java 8 migriert sowie refactored (Umstellung von JDBC → JPA, ...). Weiterentwicklung der Eigenentwicklung Tomato, inkl. REST-API, Web-/Microservices im Domain Driven Design (DDD).",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.7",
+        "Java 1.8"
+      ],
+      "frameworks": [
+        "JEE (JPA)",
+        "Spring MVC",
+        "Spring Shell",
+        "REST-API",
+        "Microservices",
+        "DDD"
+      ],
+      "platforms": [
+        "Docker",
+        "Docker-Compose",
+        "Docker-Machine",
+        "Docker Swarm",
+        "PostgreSql",
+        "Oracle",
+        "VirtualBox"
+      ],
+      "tools": [
+        "IDEA IntelliJ",
+        "JNLP",
+        "Maven",
+        "Redmine",
+        "CI/CD",
+        "Jenkins",
+        "Nexus",
+        "FlyWay",
+        "Postman",
+        "PgAdmin III",
+        "Slack",
+        "TestRail",
+        "Swagger",
+        "TDD",
+        "Junit",
+        "Mockito",
+        "PowerMockito",
+        "Cucumber",
+        "cURL",
+        "arc42",
+        "Git"
+      ]
+    },
+    "vorgehensweise": "Scrum",
+    "teamgroesse": "6",
+    "projektsprache": "Deutsch/Englisch",
+    "position": "Developer, Tester"
+  },
+  {
+    "id": 39,
+    "zeitraum": {
+      "von": {
+        "jahr": 2016,
+        "monat": 8
+      },
+      "bis": {
+        "jahr": 2017,
+        "monat": 2
+      }
+    },
+    "kunde": "Elternzeit",
+    "clientId": null,
+    "serviceProvider": null,
+    "projectName": "",
+    "aufgabe": "Wahrnehmung erzieherischer und familiärer Aufgaben.",
+    "beschreibung": "Fütterung des Prototypen mit geeignetem Eingabematerial, Bereinigung des Verarbeitungs-Garbage, Design und Anwendung einer süßen Präsentationsschicht, Training von Audio-Ausgaben, Entwicklung der mobilen App(aratur), …",
+    "icon": "",
+    "techStack": {
+      "languages": [],
+      "frameworks": [
+        "BDD",
+        "BabyDrivenDesign"
+      ],
+      "platforms": [],
+      "tools": [
+        "Wickeltisch",
+        "Windeln",
+        "Feuchttücher",
+        "Windeleimer",
+        "Gitterbett",
+        "Milchflasche",
+        "Babybrei",
+        "Nuckel",
+        "Sabberlatz",
+        "Hochstuhl"
+      ]
+    },
+    "vorgehensweise": "BDD, BabyDrivenDesign (Babygetrieben)",
+    "teamgroesse": "7",
+    "projektsprache": "Deutsch",
+    "position": "Teamleiter, Productowner, Developer, Qualitätssicherung"
+  },
+  {
+    "id": 38,
+    "zeitraum": {
+      "von": {
+        "jahr": 2016,
+        "monat": 6
+      },
+      "bis": {
+        "jahr": 2016,
+        "monat": 7
+      }
+    },
+    "kunde": "DBRent",
+    "clientId": 33,
+    "serviceProvider": "Questax",
+    "projectName": "Mobility Service Provider (MSP)",
+    "aufgabe": "Implementierung von Services für Mobility Produkte (Autos, Fahrräder, …)",
+    "beschreibung": "Eine bislang in PHP4 implementierte Lösung wurde bereits zum Teil nach Java portiert und soll erweitert werden. Die bestehende RESTful API/Schnittstelle soll mit Hilfe von Swagger automatisch dokumentiert werden.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.8"
+      ],
+      "frameworks": [
+        "RESTful API",
+        "Swagger",
+        "Hibernate"
+      ],
+      "platforms": [
+        "Docker",
+        "MySql",
+        "MongoDB",
+        "WildFly"
+      ],
+      "tools": [
+        "Maven",
+        "Eclipse",
+        "JIRA",
+        "Confluence",
+        "CI/CD",
+        "Jenkins",
+        "RabbitMQ",
+        "FlyWay",
+        "Kitematic",
+        "Git",
+        "Gerrit",
+        "Tortoise"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "6",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 37,
+    "zeitraum": {
+      "von": {
+        "jahr": 2016,
+        "monat": 3
+      },
+      "bis": {
+        "jahr": 2016,
+        "monat": 4
+      }
+    },
+    "kunde": "Corussoft",
+    "clientId": 32,
+    "serviceProvider": null,
+    "projectName": "Messe Köln",
+    "aufgabe": "Implementierung eines Hallenplans.",
+    "beschreibung": "Implementierung eines Hallenplans.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.7"
+      ],
+      "frameworks": [
+        "GWT 2.7"
+      ],
+      "platforms": [],
+      "tools": [
+        "Maven",
+        "Eclipse",
+        "JIRA",
+        "Confluence",
+        "BitBucket",
+        "Git"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "4",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 36,
+    "zeitraum": {
+      "von": {
+        "jahr": 2015,
+        "monat": 10
+      },
+      "bis": {
+        "jahr": 2015,
+        "monat": 11
+      }
+    },
+    "kunde": "Rakuten",
+    "clientId": 31,
+    "serviceProvider": null,
+    "projectName": "RATO (Rakuten AdWords Traffic Optimizer)",
+    "aufgabe": "Implementierung einer Applikation zur automatisierten Aktualisierung von Produkten für Google AdWords Kampagnen.",
+    "beschreibung": "Implementierung einer API der Product Listing Ads (Google AdWords).",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.7"
+      ],
+      "frameworks": [
+        "Spring AMQP",
+        "Spring Rabbit",
+        "Hibernate",
+        "Quartz",
+        "JPA",
+        "Spring MVC"
+      ],
+      "platforms": [
+        "RabbitMQ",
+        "MySql"
+      ],
+      "tools": [
+        "Maven",
+        "IDEA IntelliJ",
+        "TDD",
+        "Junit",
+        "SonarQube",
+        "CI/CD",
+        "Jenkins",
+        "JIRA",
+        "Confluence",
+        "LiquiBase",
+        "MySql Workbench",
+        "UpSource",
+        "Git"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "5",
+    "projektsprache": "Englisch, Deutsch",
+    "position": "Developer, Tester"
+  },
+  {
+    "id": 35,
+    "zeitraum": {
+      "von": {
+        "jahr": 2014,
+        "monat": 7
+      },
+      "bis": {
+        "jahr": 2015,
+        "monat": 7
+      }
+    },
+    "kunde": "Continental",
+    "clientId": 30,
+    "serviceProvider": "T-Systems",
+    "projectName": "EOBR",
+    "aufgabe": "EOBR: Design und Implementierung einer großen Web-Anwendung für ein Flottenmanagement inkl. Einbindung von Fahrtenschreibern / ElectronicalOnBoardRecorder.",
+    "beschreibung": "Umsetzung der Spezifikation und Defect-Bearbeitung. Modellierung von SOAP-basierten Webservices im Enterprise Architect, Generierung von XSD- und WSDL-Dateien, Implementierung der Webservices, Konfiguration des Zugriffs per CXF-Servlet, Deployment auf einem WSO2-Server, Erstellen von Klassen- und Sequenzdiagrammen. Vorgehensweise nach Scrum. Optimierung der Performance bestehender Datenbankoperationen.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.6"
+      ],
+      "frameworks": [
+        "JEE (Servlet, JPA)",
+        "EclipseLink",
+        "Dozer",
+        "Spring 3.10",
+        "Apache CXF",
+        "SOAP",
+        "WSDL"
+      ],
+      "platforms": [
+        "WSO2",
+        "MySql"
+      ],
+      "tools": [
+        "Maven",
+        "Eclipse",
+        "Polarion",
+        "Jira",
+        "Confluence",
+        "TDD",
+        "JUnit",
+        "Enterprise Architect",
+        "PuTTY",
+        "WinSCP",
+        "SoapUI",
+        "LiquiBase",
+        "MySql Workbench",
+        "SVN",
+        "Tortoise",
+        "GIT",
+        "Gerrit"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "30",
+    "projektsprache": "Englisch, Deutsch",
+    "position": "Developer, Tester"
+  },
+  {
+    "id": 34,
+    "zeitraum": {
+      "von": {
+        "jahr": 2014,
+        "monat": 4
+      },
+      "bis": {
+        "jahr": 2014,
+        "monat": 7
+      }
+    },
+    "kunde": "BMWI",
+    "clientId": 29,
+    "serviceProvider": "T-Systems",
+    "projectName": "Schaufenster Niedersachsen",
+    "aufgabe": "Schaufenster Niedersachsen: Design und Implementierung von REST-/SOAP Schnittstellen zwischen den IT-Systemen von externen Dienstleistern und IKTP auf Basis von WS02 Produkten (API Manager).",
+    "beschreibung": "Mitarbeit im Schaufenster Niedersachsen, Aufbau und Erweiterung der IKTP Plattform um eine Schnittstelle (ParkManager) zum IT-Dienstleister eines Parkhausbetreibers zur Realisierung eines Piloten für VW (Mobilitätskarte). Vorgehensweise nach Scrum. Optimierung der Performance bestehender Datenbankoperationen.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.7"
+      ],
+      "frameworks": [
+        "J2EE (JPA)",
+        "Dozer"
+      ],
+      "platforms": [
+        "MySql",
+        "VirtualBox",
+        "Ubuntu"
+      ],
+      "tools": [
+        "Eclipse",
+        "TDD",
+        "JUnit",
+        "SVN",
+        "SmartGIT"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "6",
+    "projektsprache": "Deutsch",
+    "position": "Developer, Tester"
+  },
+  {
+    "id": 33,
+    "zeitraum": {
+      "von": {
+        "jahr": 2013,
+        "monat": 12
+      },
+      "bis": {
+        "jahr": 2014,
+        "monat": 2
+      }
+    },
+    "kunde": "interactive tools",
+    "clientId": 28,
+    "serviceProvider": null,
+    "projectName": "GKV-Dialog",
+    "aufgabe": "Portal-/Portletentwicklung",
+    "beschreibung": "Für einen großen Verband im Gesundheitswesen wird eine Plattform entwickelt, die zur Erfüllung gesetzlicher Vorgaben genutzt wird. Hierbei gilt es, unterschiedliche Bereiche für die Mitglieder zu entwickeln, in denen Diskussionen zu Rundschreiben u.dgl.m. erfolgen können. Die auf dieser Plattform behandelten Themen werden durch unterschiedliche Systeme wie Optimal Systems und FirstSpirit bereitgestellt und über Liferay publiziert.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.7"
+      ],
+      "frameworks": [
+        "Liferay",
+        "Spring MVC",
+        "Optimal Systems",
+        "FirstSpirit"
+      ],
+      "platforms": [
+        "MySql",
+        "TOMCAT"
+      ],
+      "tools": [
+        "Liferay Developer Studio",
+        "JIRA",
+        "Confluence",
+        "SVN"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "5",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 32,
+    "zeitraum": {
+      "von": {
+        "jahr": 2013,
+        "monat": 8
+      },
+      "bis": {
+        "jahr": 2013,
+        "monat": 11
+      }
+    },
+    "kunde": "Flexcellence",
+    "clientId": 27,
+    "serviceProvider": null,
+    "projectName": "Mobilitätskarte (MoKa)",
+    "aufgabe": "Design und Implementierung des Backends für eine Smartphone App (iOS) eines weltweit führenden deutschen Automobilherstellers.",
+    "beschreibung": "Es soll ein Backend entworfen und implementiert werden, welches auf der einen Seite mit einem iOS Smartphone und auf der anderen Seite mit den Webservices eines Drittanbieters kommunizieren kann, um Ladesäulen zum Aufladen von eCars sowie Parkplätze zu finden und zu buchen. Dafür sind die entsprechenden Schnittstellen zu definieren/implementieren. Vorgehensweise nach Scrum.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.7"
+      ],
+      "frameworks": [
+        "RESTful Webservices",
+        "Spring MVC",
+        "Spring Data",
+        "J2EE (JPA)"
+      ],
+      "platforms": [
+        "iOS",
+        "MySql",
+        "TOMCAT"
+      ],
+      "tools": [
+        "Eclipse",
+        "Spring Tool Suite",
+        "JUnit",
+        "Jira",
+        "Confluence",
+        "TDD",
+        "GIT"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "6",
+    "projektsprache": "Deutsch",
+    "position": "Developer, Tester"
+  },
+  {
+    "id": 31,
+    "zeitraum": {
+      "von": {
+        "jahr": 2013,
+        "monat": 5
+      },
+      "bis": {
+        "jahr": 2013,
+        "monat": 6
+      }
+    },
+    "kunde": "socialmeta",
+    "clientId": 26,
+    "serviceProvider": null,
+    "projectName": "Ticketing System",
+    "aufgabe": "Implementierung von Tools und Modulen für ein Ticketingsystem",
+    "beschreibung": "Es soll ein System zur Erfassung von Ticketbuchungen auf Java – Basis entwickelt werden, welches die bestehende PHP Lösung ablösen soll.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.6"
+      ],
+      "frameworks": [
+        "Hibernate",
+        "Spring MVC"
+      ],
+      "platforms": [
+        "MySql",
+        "TOMCAT"
+      ],
+      "tools": [
+        "TDD",
+        "JUnit",
+        "SVN"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "3",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 30,
+    "zeitraum": {
+      "von": {
+        "jahr": 2012,
+        "monat": 2
+      },
+      "bis": {
+        "jahr": 2012,
+        "monat": 12
+      }
+    },
+    "kunde": "Landesbank Berlin",
+    "clientId": 24,
+    "serviceProvider": null,
+    "projectName": "Aprico",
+    "aufgabe": "DB-Migration,Applikations-Migration, Weiterentwicklung.",
+    "beschreibung": "Ein Legacy-System (Aprico) muss auf eine State-of-the-art System (Capricorn) migriert werden, wobei für beide Systeme noch parallel Weiterentwicklungen vorgenommen werden. Eine bislang verwendete Berkeley XML DB wird auf Oracle migriert. Entwicklung von Tools für den Zertifikatehandel.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.6"
+      ],
+      "frameworks": [
+        "Berkeley XML DB",
+        "Oracle XML DB",
+        "XPath",
+        "XQuery",
+        "XSchema"
+      ],
+      "platforms": [
+        "Oracle",
+        "Jboss"
+      ],
+      "tools": [
+        "TDD",
+        "JUnit",
+        "ClearCase"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "5",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 29,
+    "zeitraum": {
+      "von": {
+        "jahr": 2011,
+        "monat": 10
+      },
+      "bis": {
+        "jahr": 2012,
+        "monat": 2
+      }
+    },
+    "kunde": "td-digital",
+    "clientId": 25,
+    "serviceProvider": null,
+    "projectName": "PAP",
+    "aufgabe": "Entwicklung von Services für das PAP (Personal Auto Portal).",
+    "beschreibung": "Das PAP ist ein Portal, welches diverse Services rund um das Auto anbietet. Verwendung findet hier Liferay . Hierfür habe ich eine n I18N Katalogservice entwickelt; dieser kann vom System vorgegebene, aber auch vom Kunden erstellte Einträge enthalten und verwalten. Zusätzlich wurden von mir Generatoren für die Language.properties sowie das CSV-Parsing entwickelt.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.7",
+        "JSP"
+      ],
+      "frameworks": [
+        "Liferay",
+        "ServiceBuilder",
+        "Hibernate",
+        "Spring 3"
+      ],
+      "platforms": [
+        "MySQL"
+      ],
+      "tools": [
+        "ANT",
+        "AntTasks",
+        "PMD",
+        "Hudson",
+        "SVN",
+        "Tortoise"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "5",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 28,
+    "zeitraum": {
+      "von": {
+        "jahr": 2011,
+        "monat": 2
+      },
+      "bis": {
+        "jahr": 2011,
+        "monat": 7
+      }
+    },
+    "kunde": "LandesBank Berlin",
+    "clientId": 24,
+    "serviceProvider": null,
+    "projectName": "SKP",
+    "aufgabe": "Interface-Entwicklung mit Talend.Im Zuge der Umstellung auf ein neues Kernbankingsystem müssen Schnittstellen angepasst/erstellt sowie Defects behoben werden.",
+    "beschreibung": "Entwicklung und Anpassung von Banking-Interfaces anhand von Schnittstellenbeschreibungen mit dem ETL Tool Talend. Entwicklung einer Anwendung zur Initialbefüllung von Tabellen für eine Schnittstellen-/Jobverwaltung.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.6"
+      ],
+      "frameworks": [
+        "Talend"
+      ],
+      "platforms": [
+        "Oracle"
+      ],
+      "tools": [
+        "Eclipse",
+        "SQL",
+        "HP Quality Center",
+        "Subversion",
+        "Tortoise"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "2",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 27,
+    "zeitraum": {
+      "von": {
+        "jahr": 2010,
+        "monat": 7
+      },
+      "bis": {
+        "jahr": 2010,
+        "monat": 12
+      }
+    },
+    "kunde": "Bayer Business Services",
+    "clientId": 23,
+    "serviceProvider": null,
+    "projectName": "Portalentwicklung",
+    "aufgabe": "Pflege und Weiterentwicklung des Intranet-Portals der Bayer Schering Pharma AG.",
+    "beschreibung": "API-Implementierung der Businesslogik für das User- und DocumentManagement, welches in hausinternen Applikationen angewendet wird.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.3"
+      ],
+      "frameworks": [
+        "IBM Websphere Portal Server"
+      ],
+      "platforms": [
+        "Oracle"
+      ],
+      "tools": [
+        "IBM RAD",
+        "IBM Websphere Application Server",
+        "CVS"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "5",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 26,
+    "zeitraum": {
+      "von": {
+        "jahr": 2010,
+        "monat": 2
+      },
+      "bis": {
+        "jahr": 2010,
+        "monat": 4
+      }
+    },
+    "kunde": "Auconet",
+    "clientId": 22,
+    "serviceProvider": null,
+    "projectName": "PSM – DataManager (Port Security Manager)",
+    "aufgabe": "Konzeptionierung und Implementierung einer Anwendung zum Im- und Export von Datenbankwerten.",
+    "beschreibung": "Es ist ein Manager zum Export von Informationen aus einer PSM Datenbank zu konzeptionieren und zu implementieren und in einem weiteren Schritt um eine Importfunktionalität zu erweitern.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.6"
+      ],
+      "frameworks": [
+        "Quartz Scheduler",
+        "Spring Remoting",
+        "Swing",
+        "jGoodies Binding",
+        "jGoodies Forms"
+      ],
+      "platforms": [
+        "PostgreSQL"
+      ],
+      "tools": [
+        "Eclipse",
+        "CA Spectrum OneClick",
+        "Subversion SVN"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "1",
+    "projektsprache": "Deutsch",
+    "position": "Developer, Konzeptionierer"
+  },
+  {
+    "id": 25,
+    "zeitraum": {
+      "von": {
+        "jahr": 2008,
+        "monat": 9
+      },
+      "bis": {
+        "jahr": 2009,
+        "monat": 6
+      }
+    },
+    "kunde": "T-Systems",
+    "clientId": 21,
+    "serviceProvider": null,
+    "projectName": "SMI (Service Maintenance Information)",
+    "aufgabe": "SMI (Service Maintenance Information): Konzeptionierung und Implementierung der Weiterentwicklung sowie Redesign der Anwendung zur Verteilung von Vorausinformationen für Wartungen.",
+    "beschreibung": "PMA-SMI ist das zentrale Wartungsinformationssystem der T-Systems, welches von weiteren Systemen des Konzerns Wartungsinformationen (zum Teil auch nur mittelbar) erhält. PMA-SMI soll ältere, noch bestehende, Systeme ablösen. Es sind aktuelle Fehler zu beheben und Erweiterungen zu implementieren. Weiterhin soll eine Harmonisierung der bislang individuellen Datentransferlösungen zu eliminieren und eine einheitliche Schnittstelle zu schaffen.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.5",
+        "Java 1.6",
+        "PL/SQL"
+      ],
+      "frameworks": [
+        "Struts",
+        "JEE (Servlets, JSP)"
+      ],
+      "platforms": [
+        "Oracle",
+        "TOMCAT"
+      ],
+      "tools": [
+        "Eclipse",
+        "WinCVS"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "3",
+    "projektsprache": "Deutsch",
+    "position": "Developer, Konzeptionierer"
+  },
+  {
+    "id": 24,
+    "zeitraum": {
+      "von": {
+        "jahr": 2008,
+        "monat": 3
+      },
+      "bis": {
+        "jahr": 2008,
+        "monat": 8
+      }
+    },
+    "kunde": "Siemens AG, Power Generation (PG)",
+    "clientId": 15,
+    "serviceProvider": null,
+    "projectName": "Parts Tracking",
+    "aufgabe": "Die CSTS (Component Serialization and Traceability System) Applikation steht sowohl internen Nutzern als auch externen Zulieferern im Internet zur Verfügung. Die externen Zulieferer benutzen die Applikation, um die erzeugten Schaufeln mit Serialnummern zu versehen und die physikalische Lieferung und Empfang virtuell nachzuvollziehen. Interne Benutzer pflegen solche Daten nach bzw. übernehmen für kleinere Lieferanten die Datenpflege komplett selbst.",
+    "beschreibung": "Eine existierende Webanwendung soll via eines zu entwickelnden Client Tools ferngesteuert und somit offline verfügbar gemacht werden. Beim Online-Gehen sollen die gespeicherten Aktionen übermittelt werden. Dazu müssen die möglichen Eingabeparameter ausgelesen, zwischengespeichert, dem Benutzer präsentiert und anschließend entsprechende Formulare programmatisch gefüllt und abgeschickt werden.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.5",
+        "Java 1.6"
+      ],
+      "frameworks": [
+        "Swing"
+      ],
+      "platforms": [
+        "HSQLDB"
+      ],
+      "tools": [
+        "NetBeans",
+        "HtmlUnit",
+        "ClearCase"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "1",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 23,
+    "zeitraum": {
+      "von": {
+        "jahr": 2006,
+        "monat": 7
+      },
+      "bis": {
+        "jahr": 2007,
+        "monat": 12
+      }
+    },
+    "kunde": "Siemens Network GmbH & Co. KG / Nokia Siemens Networks GmbH & Co. KG",
+    "clientId": 20,
+    "serviceProvider": "BECON",
+    "projectName": "Checklisten / Ni-Applikation / ComplianceList / ReportApp / PortalApp / AdminTool",
+    "aufgabe": "Checklisten: Refactoring und Weiterentwicklung der im Hause verwendeten Checklisten zur Qualitätssicherung von Projekten.\nNi-Applikation: (NI = Network Integration) Weiterentwicklung ComplianceList: Refactoring der Applikation  ReportApplication: Erstellung von CockpitReports",
+    "beschreibung": "Checklisten: \nDie im Projektmanagement (Intranet) verwendete Checklisten-Applikation wird überarbeitet und weiterentwickelt. Ni-Applikation: s.o. ComplianceList: Die bestehende Applikation musste wegen Skalierbarkeitsproblemen refactored werden.  ReportApplication: Für die Management-Ebene muss eine Applikation erstellt werden, um spezifische Reports zu generieren. PortalApplikation: Die für den Zugang zu weiteren Applikationen entwickelte PortalApplikation musste gewartet und um weitere Funktionalität erweitert werden. AdminTool: Die AdminTool-Applikation musste gewartet und um weitere Funktionalität erweitert werden.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.5",
+        "JSP",
+        "JSTL"
+      ],
+      "frameworks": [
+        "Spring 1.2.8",
+        "Hibernate 3.1.3"
+      ],
+      "platforms": [
+        "MS Sql Server"
+      ],
+      "tools": [
+        "Eclipse",
+        "Tortoise/SVN",
+        "iText",
+        "SQL Query Analyzer",
+        "SQL Enterprise Manager"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "5",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 22,
+    "zeitraum": {
+      "von": {
+        "jahr": 2005,
+        "monat": 10
+      },
+      "bis": {
+        "jahr": 2006,
+        "monat": 6
+      }
+    },
+    "kunde": "DB Systems",
+    "clientId": 19,
+    "serviceProvider": "S+P Consulting",
+    "projectName": "Feinspezifikation, Architektur Schnittstelle SPI",
+    "aufgabe": "Spezifikation, Design und Implementierung der Schnittstelle zwischen Anwendungssoftware und Hardwarebaugruppen (Endgeräten/Automaten)",
+    "beschreibung": "Damit die Deutsche Bahn unabhängiger von den Herstellern der Hardwarebaugruppen/Endgeräte (Mobile Terminals, VTA, Belegdrucker, Barcodescanner, ..., aber auch Türschalter, Alarm, ...) wird, soll eine standardisierte Schnittstelle namens SPI (Service Provider Interface) entwickelt werden. Die Einbindung völlig neuer Geräte soll mit wenig Aufwand möglich sein. Hierzu wird das vorliegende Feinkonzept überarbeitet und erweitert. Die spezifizierte Schnittstelle wird mit einem Design-Tool (Sparx Systems Enterprise Architect) mit UML modelliert und anschließend implementiert. Die entworfene Schnittstelle wird den Geräteherstellern in einem SDK (Software Development Kit) zur Implementierung der vordefinierten Methoden ausgeliefert. Die objektorientierte Implementierung (OOP) wird durch Verwendung aspektorientierter Programmierung (AOP) mit Hilfe von AspectJ 5 erweitert. Zum Umfang des SDK gehört auch ein von mir konzeptioniertes und implementiertes Testframework auf Basis von JUnit, Swing und SWT. Erstellung von JUnit-Testfällen.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.4.2"
+      ],
+      "frameworks": [
+        "AspectJ (AOP)",
+        "SWT",
+        "Swing",
+        "JUnit",
+        "Log4j"
+      ],
+      "platforms": [],
+      "tools": [
+        "UML",
+        "Sparx Systems Enterprise Architect",
+        "Visual Source Safe",
+        "Lotus Notes"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "7",
+    "projektsprache": "Deutsch",
+    "position": "Konzeptionierer, Designer, Developer"
+  },
+  {
+    "id": 21,
+    "zeitraum": {
+      "von": {
+        "jahr": 2005,
+        "monat": 4
+      },
+      "bis": {
+        "jahr": 2005,
+        "monat": 6
+      }
+    },
+    "kunde": "Camel",
+    "clientId": 18,
+    "serviceProvider": "I-D Media AG",
+    "projectName": "SQL-Transformation/Promotion im Web",
+    "aufgabe": "Portierung von DB2-SQL nach MS SqlServer-SQL und JSP-Erstellung zum Bewerten von Kreationen.",
+    "beschreibung": "Eine für Promotion-Zwecke im Web entwickelte Java-Applikation ist DB2-spezifisch entwickelt worden. Diese gilt es für die Verwendung mit einem MS SQL Server RDMS umzuschreiben und um Features für den Upload von Media-Daten zum Voting zu erweitern. Die Datenbank muss entsprechend modifiziert werden. Implementierung von Views und Controllern (JSP, Servlets) für Benutzerregistrierung, Benutzerprofilpflege, Medienuploads, Voting, Administration auch unter Verwendung von Java Webservices.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.4.2",
+        "J2EE (Servlets, JSP, JSTL)"
+      ],
+      "frameworks": [
+        "SOAP",
+        "Java Webservices",
+        "Hibernate"
+      ],
+      "platforms": [
+        "DB2",
+        "MS SQL Server"
+      ],
+      "tools": [
+        "UML",
+        "Eclipse",
+        "CVS",
+        "Log4j",
+        "JUnit"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "3",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 20,
+    "zeitraum": {
+      "von": {
+        "jahr": 2004,
+        "monat": 12
+      },
+      "bis": {
+        "jahr": 2005,
+        "monat": 3
+      }
+    },
+    "kunde": "Lufthansa Systems Berlin GmbH",
+    "clientId": 17,
+    "serviceProvider": null,
+    "projectName": "Interface ProfitLine/Price",
+    "aufgabe": "Implementierung der Schnittstelle zu ProfitLine/Price.",
+    "beschreibung": "Fare-Informationen aus einem anderen System werden mit Hilfe der zu entwickelnden Schnittstelle offline (Datei) importiert, um Einnahmen voraussagen / abschätzen zu können (Revenue Management). Die Daten aus der Importdatei sind dabei noch unvollständig und müssen mit bereits im Zielsystem befindlichen Daten ergänzt bzw. abgeglichen und letztendlich in die Datenbank importiert werden.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.4.2"
+      ],
+      "frameworks": [],
+      "platforms": [],
+      "tools": [
+        "UML",
+        "Eclipse",
+        "keeptool Hora",
+        "MKS Integrity",
+        "Log4j",
+        "JUnit"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "1",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 19,
+    "zeitraum": {
+      "von": {
+        "jahr": 2004,
+        "monat": 8
+      },
+      "bis": {
+        "jahr": 2004,
+        "monat": 11
+      }
+    },
+    "kunde": "Hoffmann ITC",
+    "clientId": 16,
+    "serviceProvider": null,
+    "projectName": "Mesonic WINLine®-Applikationen",
+    "aufgabe": "Implementierung von Zusatzmodulen für Anwender von Mesonic WINLine®.",
+    "beschreibung": "Entwicklung diverser Zusatzapplikationen für Anwender von Mesonic WINLine® (ERP). Diese Applikationen können aus WINLine® heraus als externe Applikationen aufgerufen werden, haben aber das gleiche Erscheinungsbild wie WINLine® selbst.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.4.2"
+      ],
+      "frameworks": [
+        "Swing"
+      ],
+      "platforms": [],
+      "tools": [
+        "Eclipse",
+        "Mesonic WINLine"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "1",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 18,
+    "zeitraum": {
+      "von": {
+        "jahr": 2004,
+        "monat": 5
+      },
+      "bis": {
+        "jahr": 2004,
+        "monat": 11
+      }
+    },
+    "kunde": "Siemens AG",
+    "clientId": 15,
+    "serviceProvider": null,
+    "projectName": "IN@vantage Features für Mobilfunkbetreiber",
+    "aufgabe": "Entwicklung diverser Features für Mobilfunkanbieter.",
+    "beschreibung": "Implementierung von Features für Mobilfunk-Tarife eines der größten deutschen Mobilfunkanbieter. Bspw. für die Tarifgestaltung und/oder für zeitlich begrenzte Promotionzwecke, Charging. Profiling / Performanceoptimierung.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.4.2"
+      ],
+      "frameworks": [],
+      "platforms": [],
+      "tools": [
+        "JBuilder",
+        "OptimizeIt",
+        "ClearCase"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": ">5",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 17,
+    "zeitraum": {
+      "von": {
+        "jahr": 2004,
+        "monat": 4
+      },
+      "bis": {
+        "jahr": 2004,
+        "monat": 5
+      }
+    },
+    "kunde": "Siemens AG",
+    "clientId": 15,
+    "serviceProvider": null,
+    "projectName": "TraceAnalyzer",
+    "aufgabe": "Entwicklung eines Analyse-Tools für Tracefiles als Standalone-Applikation.",
+    "beschreibung": "Zur Bearbeitung von Supportanfragen im Mobilfunkbereich müssen Trace-/Logfiles durchsucht werden. Diese werden von den Servern, die bei einer Verbindung involviert sind, geschrieben und weisen keine Ordnung hinsichtlich der Reihenfolge auf. Der TraceAnalyzer gruppiert die einzelnen Traces, um alle zu einem Call gehörenden Traces übersichtlich anzuordnen und dem Supporter komfortable Unterstüzung bei der Bearbeitung der Anfrage zu bieten. U.a. wird der Supporter durch verschiedene Views (Text oder Tabelle) und Suchfunktionen (unter Verwendung von regulären Ausdrücken) unterstützt.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.4.2"
+      ],
+      "frameworks": [
+        "Swing"
+      ],
+      "platforms": [],
+      "tools": [
+        "JBuilder",
+        "ClearCase"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "1",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 16,
+    "zeitraum": {
+      "von": {
+        "jahr": 2004,
+        "monat": 1
+      },
+      "bis": {
+        "jahr": 2004,
+        "monat": 3
+      }
+    },
+    "kunde": "Novartis AG",
+    "clientId": 14,
+    "serviceProvider": null,
+    "projectName": "Enterprise Portal",
+    "aufgabe": "Erstellung eines Enterprise Portal-Prototypen.",
+    "beschreibung": "Die unterschiedlichen Webangebote der Novartis AG Schweiz sollen durch ein Enterprise Portal zusammen geführt werden. Die bestehenden Webseiten werden als Vorlage für die Umstellung auf die Portallösung genommen, welche für das Intranet verwendet wird, weshalb entsprechende User eingerichtet, Entitlements, gesetzt, sowie die benötigten Desktops eingerichtet werden.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java",
+        "JSP",
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "frameworks": [
+        "WebServices"
+      ],
+      "platforms": [
+        "BEA Weblogic Platform"
+      ],
+      "tools": [
+        "CVS",
+        "Interwoven"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "2",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 15,
+    "zeitraum": {
+      "von": {
+        "jahr": 2003,
+        "monat": 8
+      },
+      "bis": {
+        "jahr": 2003,
+        "monat": 12
+      }
+    },
+    "kunde": "Royal Mail",
+    "clientId": 13,
+    "serviceProvider": "Siemens Dematic",
+    "projectName": "Systemintegration",
+    "aufgabe": "Integration von Systemsoftware für das (weltweit größte) J2EE-gesteuerte Logistik-/Postverteilungszentrum. Leitung eines internationalen Testteams.",
+    "beschreibung": "Durchführung von Integrationstests im Office of Exchange der Royal Mail / postal/material automation. Testcases wurden definiert, die Tests wurden geplant, koordiniert, durchgeführt und die Testergebnisse ausgewertet sowie Fehler analysiert. Durchführung von Codereviews. Konfiguration und Kommissionierung von IT-Equipment.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java",
+        "J2EE"
+      ],
+      "frameworks": [],
+      "platforms": [
+        "Oracle"
+      ],
+      "tools": [
+        "CCCHarvest",
+        "BugTracker",
+        "PL/SQL-Developer",
+        "Eclipse",
+        "Borland Applicationserver"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": ">100",
+    "projektsprache": "Englisch",
+    "position": "Systemintegrator, Teamleiter"
+  },
+  {
+    "id": 14,
+    "zeitraum": {
+      "von": {
+        "jahr": 2003,
+        "monat": 3
+      },
+      "bis": {
+        "jahr": 2003,
+        "monat": 8
+      }
+    },
+    "kunde": "hellonetwork/stream solutions",
+    "clientId": 12,
+    "serviceProvider": null,
+    "projectName": "VideoMailSystem",
+    "aufgabe": "Portierung der existierenden Anwendung auf eine andere Plattform und Erweiterung der Funktionalität.",
+    "beschreibung": "Die bereits existierende Anwendung, soll auf eine Linux-MySql-Plattform portiert werden. Die Anwendung wird bspw. um eine Aktivierungsfunktion erweitert und somit das Datenbank-Design entsprechend erweitert, ebenso wie die notwendigen JSP und die dahinter liegenden Model/Controller-Klassen.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.4",
+        "J2EE (JSP, Servlets, JDBC)",
+        "XML"
+      ],
+      "frameworks": [
+        "Struts"
+      ],
+      "platforms": [
+        "Linux",
+        "MySql",
+        "TOMCAT"
+      ],
+      "tools": [
+        "Log4j",
+        "JBuilder"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "1",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 13,
+    "zeitraum": {
+      "von": {
+        "jahr": 2002,
+        "monat": 11
+      },
+      "bis": {
+        "jahr": 2003,
+        "monat": 3
+      }
+    },
+    "kunde": "Fresenius Netcare",
+    "clientId": 11,
+    "serviceProvider": null,
+    "projectName": "Krankenhausverwaltung",
+    "aufgabe": "Implementierung der Bettendisposition in der Krankenhausverwaltung.",
+    "beschreibung": "Implementierung der Anforderungen des Fachkonzepts bezüglich der Bettendisposition der Medtranet® Krankenhausverwaltung. Jegliche Modifikation wird vertikal durch das gesamte System von der GUI über RMI zum Applikationsserver bis hin zur Datenbankkommunikation durchgeführt.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.4",
+        "XML"
+      ],
+      "frameworks": [],
+      "platforms": [
+        "Oracle"
+      ],
+      "tools": [
+        "Log4j",
+        "Ant",
+        "TOAD",
+        "JBuilder",
+        "CVS"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "1",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 12,
+    "zeitraum": {
+      "von": {
+        "jahr": 2002,
+        "monat": 6
+      },
+      "bis": {
+        "jahr": 2002,
+        "monat": 7
+      }
+    },
+    "kunde": "Dawacon (Activest)",
+    "clientId": 10,
+    "serviceProvider": "SDC",
+    "projectName": "Fondsverwaltung",
+    "aufgabe": "Erstellung einer browsergestützen Verwaltung für Investmentfonds.",
+    "beschreibung": "Implementierung der Benutzerschnittstelle mit HTML, JavaScript, CSS und JSP sowie Implementierung der Kommunikation des Clients über ein Servlet, welches mittels JDBC mit einer Oracle 8-Datenbank kommuniziert. TOMCAT wurde dabei als zu verwendende Servlet-Engine installiert und konfiguriert, bei dem das Frontcontroller-Servlet registriert wurde.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "HTML4",
+        "JavaScript",
+        "CSS",
+        "Java 1.3",
+        "J2EE (Servlet, JSP, JDBC)",
+        "XML"
+      ],
+      "frameworks": [],
+      "platforms": [
+        "Oracle",
+        "TOMCAT",
+        "Resin"
+      ],
+      "tools": [
+        "Log4j",
+        "Ant"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "5",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 11,
+    "zeitraum": {
+      "von": {
+        "jahr": 2001,
+        "monat": 9
+      },
+      "bis": {
+        "jahr": 2002,
+        "monat": 3
+      }
+    },
+    "kunde": "S-Bahn",
+    "clientId": 9,
+    "serviceProvider": "Cronon",
+    "projectName": "Kundenintranet",
+    "aufgabe": "Konzeptionierung und Implementierung von Templates mit RedDot sowie Abhaltung von Workshops.",
+    "beschreibung": "Für den Kunden werden Templates zum Auf- und späteren Ausbau des Intranets im Corprorate Design erstellt.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "HTML4",
+        "JavaScript",
+        "CSS"
+      ],
+      "frameworks": [],
+      "platforms": [
+        "MS SQL-Server"
+      ],
+      "tools": [
+        "RedDot"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "1",
+    "projektsprache": "Deutsch",
+    "position": "Konzeptionierer/Developer"
+  },
+  {
+    "id": 10,
+    "zeitraum": {
+      "von": {
+        "jahr": 2000,
+        "monat": 9
+      },
+      "bis": {
+        "jahr": 2001,
+        "monat": 7
+      }
+    },
+    "kunde": "Deutsche Post",
+    "clientId": 8,
+    "serviceProvider": "SPM Technologies",
+    "projectName": "Kundenkarte 2000",
+    "aufgabe": "Objektorientiertes Design der Vorgaben aus der objektorientierten Analyse sowie anschließende Implementierung der GUI mittels Servlets unter Verwendung von EJB sowie Mitwirken bei der Entwicklung der Middleware (EJB). In diesem Zusammenhang wurde ein BEA Weblogic Applicationserver aufgesetzt und gemäß der Anforderungen konfiguriert.",
+    "beschreibung": "Die Kundenkarte soll der Prozessoptimierung bzgl. der Kundenschnittstelle und für Marketingzwecke dienen sowie das Cross-Selling unterstützen. Die während der OOA ermittelten Use Cases wurden im OOD in UML-Notation weiter bearbeitet, um letztendlich aus den ermittelten Klassendiagrammen die Implementierung in Java durchführen zu können (OOP). Das gesamte System läuft in einer Cluster-Umgebung aus BEA Weblogic-Applicationservern.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 2.1",
+        "J2EE (Servlets, EJB)",
+        "JavaScript",
+        "XML"
+      ],
+      "frameworks": [],
+      "platforms": [
+        "BEA WebLogic"
+      ],
+      "tools": [
+        "Together",
+        "HTMLKona",
+        "JBuilder",
+        "Visual SourceSafe",
+        "Ant"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "45",
+    "projektsprache": "Deutsch",
+    "position": "Designer/Developer"
+  },
+  {
+    "id": 9,
+    "zeitraum": {
+      "von": {
+        "jahr": 2000,
+        "monat": 3
+      },
+      "bis": {
+        "jahr": 2000,
+        "monat": 7
+      }
+    },
+    "kunde": "KinderCampus AG",
+    "clientId": 7,
+    "serviceProvider": null,
+    "projectName": "Redaktionstool",
+    "aufgabe": "Entwicklung eines Redaktionstools zur Suche, Bewertung und Speicherung von Internetadressen in einer Datenbank. Entwicklung eines dazu gehörigen Administrationstools.",
+    "beschreibung": "Die auf Swing basierende GUI soll per RMI die Speicherung von Internet-adressen unter Verwendung von JDBC in einer Datenbank ermöglichen. Die MySQL Datenbank wurde designed und implementiert. Zusätzlich wurde ein Administrationstool für die Verteilung von ToDo’s sowie der Pflege des Datenbankbestandes entwickelt.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.2.2"
+      ],
+      "frameworks": [
+        "JDBC",
+        "RMI",
+        "Swing"
+      ],
+      "platforms": [
+        "MySQL"
+      ],
+      "tools": [
+        "ICE Browser"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "2",
+    "projektsprache": "Deutsch",
+    "position": "Teamleiter/Developer"
+  },
+  {
+    "id": 8,
+    "zeitraum": {
+      "von": {
+        "jahr": 2000,
+        "monat": 2
+      },
+      "bis": {
+        "jahr": 2000,
+        "monat": 2
+      }
+    },
+    "kunde": "Netquote",
+    "clientId": 6,
+    "serviceProvider": null,
+    "projectName": "MostWanted-Servlet",
+    "aufgabe": "Graphische Darstellung der am meisten angeforderten Wertpapieren.",
+    "beschreibung": "Es soll ein Servlet zur Darstellung der Wertpapiere, die am häufigsten nachgefragt wurden, entwickelt werden. Dazu soll eine XML-Datei ausgelesen und eine Datenbankabfrage ausgeführt werden. Das entwickelte Servlet wird mittels JServ beim verwendeten Apache Applicationserver registriert.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 2.0",
+        "J2EE (Servlet)",
+        "XML"
+      ],
+      "frameworks": [],
+      "platforms": [],
+      "tools": [
+        "Apache Web Server",
+        "Apache JServ"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "1",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 7,
+    "zeitraum": {
+      "von": {
+        "jahr": 2000,
+        "monat": 1
+      },
+      "bis": {
+        "jahr": 2000,
+        "monat": 2
+      }
+    },
+    "kunde": "Netquote",
+    "clientId": 6,
+    "serviceProvider": null,
+    "projectName": "Informationen per WAP",
+    "aufgabe": "Abruf von Wertpapierkursen und weiteren Informationen wie bspw. News, Indizes usw. über WAP-Mobilfunktelefone.",
+    "beschreibung": "Es sollen Servlets zur Bereitstellung von WML-Dateien (Ver. 1.1) zur Darstellung auf WAP-Mobilfunktelefonen entwickelt werden. Die Kurse werden mit Hilfe der Sink Source Library bereitgestellt. Die entwickelten Servlets werden mittels JServ beim verwendeten Apache Applicationserver registriert.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 2.0",
+        "J2EE (Servlet)",
+        "WML"
+      ],
+      "frameworks": [
+        "Reuters SSL (Sink Source Library)",
+        "JSFC"
+      ],
+      "platforms": [],
+      "tools": [
+        "Apache Web Server",
+        "Apache JServ",
+        "Nokia WAP-Toolkit"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "1",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 6,
+    "zeitraum": {
+      "von": {
+        "jahr": 1999,
+        "monat": 12
+      },
+      "bis": {
+        "jahr": 2000,
+        "monat": 1
+      }
+    },
+    "kunde": "Aquadrat",
+    "clientId": 5,
+    "serviceProvider": null,
+    "projectName": "Chatserver",
+    "aufgabe": "Entwicklung und Implementierung eines Chatservers.",
+    "beschreibung": "Ein sich bereits im Einsatz befindlicher Chatserver soll erweitert werden. Dabei sind bereits im Einsatz befindliche Chatclients bzgl. der Kompatibilität zu berücksichtigen.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.1.7",
+        "Java 1.0.2"
+      ],
+      "frameworks": [],
+      "platforms": [],
+      "tools": [
+        "MS Personal Web Server",
+        "UltraEdit"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "1",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 5,
+    "zeitraum": {
+      "von": {
+        "jahr": 1999,
+        "monat": 7
+      },
+      "bis": {
+        "jahr": 1999,
+        "monat": 10
+      }
+    },
+    "kunde": "Grundkreditbank",
+    "clientId": 4,
+    "serviceProvider": "SDC",
+    "projectName": "",
+    "aufgabe": "Entwicklung und Implementierung eines Servers für die Datenbankkommunikation und zur Erstellung dynamischer HTML-Seiten.",
+    "beschreibung": "Ersetzung eines halbautomatischen Verfahrens zur Bewertung immobiliengesicherter Kredite durch ein Java-basiertes System. Die hohe Zahl der Clients bedingte die Realisierung durch ein Applet, um den Installationsaufwand minimal zu halten.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.1.7"
+      ],
+      "frameworks": [],
+      "platforms": [
+        "Solaris",
+        "Sun Web Server"
+      ],
+      "tools": [
+        "Visual Age for Java"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "4",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  },
+  {
+    "id": 4,
+    "zeitraum": {
+      "von": {
+        "jahr": 1999,
+        "monat": 2
+      },
+      "bis": {
+        "jahr": 1999,
+        "monat": 6
+      }
+    },
+    "kunde": "Weberbank",
+    "clientId": 3,
+    "serviceProvider": "SDC",
+    "projectName": "",
+    "aufgabe": "Die Gewährleistung der Jahr-2000-Fähigkeit.",
+    "beschreibung": "Entwicklung einer Access Datenbank zur Inventarisierung Y2K-relevanter Hard- und Software und Schaffung eines Changemanagement-Systems. Führung von Interviews.",
+    "icon": "",
+    "techStack": {
+      "languages": [],
+      "frameworks": [],
+      "platforms": [],
+      "tools": [
+        "MS Access"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "3",
+    "projektsprache": "Deutsch",
+    "position": "Developer, Inventarisierer"
+  },
+  {
+    "id": 3,
+    "zeitraum": {
+      "von": {
+        "jahr": 1999,
+        "monat": 1
+      },
+      "bis": {
+        "jahr": 1999,
+        "monat": 2
+      }
+    },
+    "kunde": "SDC",
+    "clientId": 2,
+    "serviceProvider": null,
+    "projectName": "Projektmanagement-Informationssystem (PM IS)",
+    "aufgabe": "Entwurf eines ER-Modells.",
+    "beschreibung": "Das PM IS dient der Optimierung der betriebsinternen Projektabwicklung und der Unterstützung der Qualitätssicherung durch Module wie Zeiterfassung, Projektverwaltung, Fakturierung, usw. Für das Modul Zeiterfassung galt es, ein ER-Modell zu erstellen.",
+    "icon": "",
+    "techStack": {
+      "languages": [],
+      "frameworks": [],
+      "platforms": [],
+      "tools": [
+        "ER-Win"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "1",
+    "projektsprache": "Deutsch",
+    "position": "System-Analytiker, Developer"
+  },
+  {
+    "id": 2,
+    "zeitraum": {
+      "von": {
+        "jahr": 1998,
+        "monat": 3
+      },
+      "bis": {
+        "jahr": 1998,
+        "monat": 9
+      }
+    },
+    "kunde": "Tembit Software",
+    "clientId": 1,
+    "serviceProvider": null,
+    "projectName": "TemCashX–Portfoliomanager",
+    "aufgabe": "Portierung einer kommerziellen ActiveX-Entwicklung nach Java 1.1 und Erweiterung um Datenbankfunktionalität durch JDBC (Diplomarbeit).",
+    "beschreibung": "TemCashX – Portfoliomanager ist eine Internetanwendung des Internetbankingangebots der Tembit Software GmbH und dient der Wertpapierverwaltung zur Entscheidungsunterstützung. Die in Java zu entwickelnde Lösung musste designed und implementiert werden, nachdem die bestehende Version unter objektorientierten Aspekten analysiert wurde. Um die Funktionalität zu erweitern, wurde ein geeignetes Datenbankmodell erstellt und daraus die Datenbank designed.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.1"
+      ],
+      "frameworks": [
+        "JDBC"
+      ],
+      "platforms": [
+        "MS Access"
+      ],
+      "tools": [
+        "JBuilder",
+        "Erwin"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "1",
+    "projektsprache": "Deutsch",
+    "position": "System-Analytiker, Developer"
+  },
+  {
+    "id": 1,
+    "zeitraum": {
+      "von": {
+        "jahr": 1998,
+        "monat": 1
+      },
+      "bis": {
+        "jahr": 1998,
+        "monat": 3
+      }
+    },
+    "kunde": "Tembit Software",
+    "clientId": 1,
+    "serviceProvider": null,
+    "projectName": "TemCashX–StockView",
+    "aufgabe": "Neuentwicklung der als ActiveX-Control bestehenden Version mit Java (JDK 1.0.2)",
+    "beschreibung": "TemCashX – StockView ist eine Internetanwendung des Internetbanking-angebots der Tembit Software GmbH und dient der Visualisierung historischer Aktienkursverläufe in Form von Kurscharts. Die in Java zu entwickelnde Lösung musste designed und implementiert werden, nachdem die bestehende Version unter objektorientierten Aspekten analysiert wurde.",
+    "icon": "",
+    "techStack": {
+      "languages": [
+        "Java 1.0.2"
+      ],
+      "frameworks": [],
+      "platforms": [],
+      "tools": [
+        "Kawa"
+      ]
+    },
+    "vorgehensweise": "",
+    "teamgroesse": "1",
+    "projektsprache": "Deutsch",
+    "position": "Developer"
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "facilitators": [
+    {
+      "id": "elan-computing",
+      "history": [
+        {
+          "name": "Elan Computing (Deutschland) GmbH",
+          "period_from": null,
+          "period_to": "2000",
+          "logo": "/assets/logos/projectfacilitators/history/elan-computing.svg"
+        },
+        {
+          "name": "Manpower Inc.",
+          "period_from": "2000",
+          "period_to": "2011",
+          "changeType": "acquisition",
+          "logo": "/assets/logos/projectfacilitators/history/manpower-inc.svg",
+          "note": "Übernahme von Elan Computing durch Manpower"
+        },
+        {
+          "name": "Experis",
+          "period_from": "2011",
+          "period_to": null,
+          "changeType": "renaming",
+          "logo": "/assets/logos/projectfacilitators/experis.svg",
+          "note": "Integration bzw. Umfirmierung unter Experis (ManpowerGroup)"
+        }
+      ]
+    }
+  ]
+}
