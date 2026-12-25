@@ -1,0 +1,20 @@
+{
+  "id": "remove-inactive-accounts",
+  "title": "Java Streams: Efficiently Removing Inactive Accounts",
+  "category": "java",
+  "categoryLabel": "Java Streams",
+  "date": "2025-02-25",
+  "updated": "2026-10-06",
+  "readTime": "5 min",
+  "excerpt": "Efficiently cleaning up accounts in large datasets.",
+  "author": "Dirk Ulrich",
+  "contentPath": "posts/java/remove-inactive-accounts/remove-inactive-accounts_en.html",
+  "customCss": "posts/java/remove-inactive-accounts/remove-inactive-accounts.css",
+  "thumbnailPath": "posts/java/remove-inactive-accounts/remove-inactive-accounts_thumbnail.jpeg",
+  "takeaways": [
+    "The original approach allocates a second collection.",
+    "An in-place algorithm reduces memory consumption from O(N) to O(1).",
+    "Two-pointer techniques are extremely useful in many Java scenarios.",
+    "Benchmarking shows significant savings in both runtime and memory usage."
+  ]
+}

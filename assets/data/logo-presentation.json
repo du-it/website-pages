@@ -1,0 +1,19 @@
+{
+  "_readme": [
+    "Darstellungsoptionen für Kundenlogos – getrennt von clients.json.",
+    "Struktur: { '<clientId>': { 'tile'?: {...}, 'detail'?: {...}, 'projectCard'?: {...} } }",
+    "contrastBoost: brightness-Faktor für die monochrome Logo-Kachel (ClientsSection).",
+    "detailContrastBoost: brightness-Faktor für die Detailkarte (ClientsSection) und die Projektkarte (ProjectSection).",
+    "scaleFactor: Skalierungsfaktor (nur für tile/detail; in projectCard wird der Wert ignoriert – dort gilt feste Box-Größe + object-fit: contain).",
+    "Alle Werte optional. Fehlt ein Wert, gilt 1.0 (keine Änderung)."
+  ],
+  "presentation": {
+    "2":  { "tile": { "contrastBoost": 5.0, "scaleFactor": 1.2 }, "detail": { "detailContrastBoost": 2.8 } },
+    "13": { "tile": { "contrastBoost": 1.6 }, "projectCard": { "scaleFactor": 1.4 } },
+    "17": { "detail": { "scaleFactor": 1.4 } },
+    "28": { "tile": { "contrastBoost": 2.0 } },
+    "29": { "detail": { "scaleFactor": 1.5 } },
+    "42": { "tile": { "contrastBoost": 1.8, "scaleFactor": 1.6 }, "detail": { "detailContrastBoost": 1.8, "scaleFactor": 1.6 } },
+    "51": { "tile": { "contrastBoost": 2.0 } }
+  }
+}

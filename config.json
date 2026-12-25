@@ -1,0 +1,301 @@
+{
+  "paths": {
+    "assets": "/assets",
+    "data": "/assets/data",
+    "docs": "/assets/docs",
+    "images": "/assets/images",
+    "animated": "/assets/animated",
+    "locales": "/locales",
+    "logos": "/assets/logos",
+    "logosClients": "/assets/logos/clients",
+    "_comment_logosClientsDark": "Muss mit dem import.meta.glob-Pfad in ClientsService.ts übereinstimmen (String-Literal, nicht aus config lesbar).",
+    "logosClientsDark": "/assets/logos/clients/modifiedForDarkMode",
+    "posts": "/assets/posts",
+    "techIcons": "/assets/tech-icons"
+  },
+  "dataFiles": {
+    "clients": "clients.json",
+    "logoPresentation": "logo-presentation.json",
+    "testimonials": "testimonials_{lang}.json",
+    "projects": "Projekthistorie_{lang}.json",
+    "skills": "skills.json",
+    "innovations": "innovations.json",
+    "blogIndex": "blog-index.json",
+    "countriesGeo": "countries.geo.json",
+    "projectsPdf": {
+      "de": "Projekthistorie.pdf",
+      "en": "Resume.pdf"
+    },
+    "winWinWinPdf": "WinWinWin_{lang}.pdf"
+  },
+  "siteUrl": "https://www.du-it.de",
+  "developerName": "Dirk Ulrich",
+  "company": "du-it",
+  "siteDescription": "Freiberuflicher Senior Softwareentwickler für Java, Spring Boot, Microservices, Hexagonale Architektur & Cloud.",
+  "roleDescription": "Senior Java Backend & Cloud Softwareentwickler",
+  "careerStartYear": 1998,
+  "email": "d.ulrich@du-it.de",
+  "phone": "+49-(0)174 948 87 39",
+
+  "branding": {
+    "logoPath": "/assets/logos/du-it-logo-google-square.svg",
+    "companyName": "du-it",
+    "legalName": "Dirk Ulrich-Informationstechnologie",
+    "showClaim": true,
+    "logoPosition": "right",
+    "_animation": "logo | alternating | text | random",
+    "animation": "text",
+    "pulseCount": 2
+  },
+  "brandSlogan": "Smart Java Development",
+
+  "availableLocales": ["de", "en"],
+  "defaultLocale": "de",
+
+  "features": {
+    "enableShortlist": true,
+    "enableSmokeEffect": false,
+    "enableGlobeAnimation": true,
+    "themeTransitionDuration": 5000,
+    "carouselAutoScrollIntervalMs": 2500,
+
+    "_comment_expertiseMarquee": "Timings für den Lauftext in den Kernkompetenzen (in Millisekunden und Pixeln)",
+    "expertiseMarquee": {
+      "scrollSpeedPxPerSec": 30,
+      "pauseDurationMs": 2000,
+      "slideDurationMs": 500
+    },
+
+    "_comment_shortlist": "Timings und Physik für die Shortlist-Komponenten (in Millisekunden und relativen Werten).",
+    "shortlist": {
+      "fab": {
+        "iconStyle": "fa-regular",
+        "animationDelayMs": 2500,
+        "vibrateDurationMs": 1200,
+        "vibrateIntensityPx": 2,
+        "vibrateIntensityDeg": 5,
+        "flyDelayMs": 200,
+        "flightDurationMs": 3200,
+        "counterBadges": {
+          "orbitDurationMs": 3000,
+          "landingDurationMs": 3000,
+          "projectBadgeColor": "#CCFFCC",
+          "noteBadgeColor": "#FFF1C9"
+        }
+      }
+    }
+  },
+
+  "_sections": "Hier kannst du die Sichtbarkeit und Optionen der einzelnen Sektionen steuern. 'visible' = true/false. Weitere Optionen sind pro Sektion möglich.",
+  "sections": {
+    "about": {
+      "visible": true
+    },
+    "tech-stack": {
+      "visible": true
+    },
+    "expertise": {
+      "visible": true,
+      "_comment_codeCardAnimationRepeated": "Wenn true, wird die Code-Card-Animation jedes Mal abgespielt, wenn die Sektion in den Viewport kommt. Default: false.",
+      "codeCardAnimationRepeated": false
+    },
+    "projects": {
+      "visible": true
+    },
+    "journey": {
+      "visible": true
+    },
+    "blog": {
+      "visible": true
+    },
+    "faq": {
+      "visible": true
+    },
+    "contact": {
+      "visible": true
+    },
+    "clients": {
+      "visible": true,
+      "autoplayDelayMs": 4000,
+      "hoverPause": true,
+      "monochrome": true,
+      "tileWidthPx": 172,
+      "focusWidthFactor": 2,
+      "debug": false,
+      "initialDirection": "leftToRight",
+      "marqueeVelocityFactor": 5.5,
+      "focusMarqueeVelocityFactor": 4,
+      "maxTaskLengthInFocus": 120,
+      "logoPathDarkMode": "/src/assets/logos/clients/modifiedForDarkMode/",
+      "_comment_logoPathDarkMode": "Pfad zu den Logo-Varianten für den Dark Mode (helle Schrift). Wird über import.meta.glob in ClientsService.ts geladen.",
+      "_comment_maxTaskLengthInFocus": "Maximale Länge der Aufgabenbeschreibung in der Detailkarte (Zeichen). Längere Texte werden abgeschnitten und mit '…' ergänzt. 0 = keine Begrenzung.",
+      "_comment_marqueeVelocityFactor": "Faktor, um den die Marquee-Geschwindigkeit bei Klick auf den Pfeil in Laufrichtung erhöht wird (Toggle).",
+      "_comment_focusMarqueeVelocityFactor": "Faktor für die beschleunigte Überführung einer geklickten Logo-Karte in den Fokus.",
+      "_comment_initialDirection": "Initiale Laufrichtung des Marquees. 'rightToLeft' = Karten wandern von rechts nach links (Standard), 'leftToRight' = umgekehrt.",
+      "_comment_autoplayDelayMs": "Zeit (ms), die ein Logo braucht, um den Fokusbereich zu durchqueren. Bestimmt die Marquee-Geschwindigkeit.",
+      "_comment_hoverPause": "true = bei Hover über einer Karte oder der Detailkarte pausiert das Marquee.",
+      "_comment_monochrome": "true = Logos werden in Graustufen dargestellt.",
+      "_comment_tileWidthPx": "Breite einer Logo-Karte in Pixeln.",
+      "_comment_cardGapPx": "Horizontaler Abstand zwischen den Logo-Karten in Pixeln.",
+      "_comment_focusWidthFactor": "Breite der Detailkarte in Logo-Schritten (tileWidthPx + cardGapPx). 2 = doppelt so breit wie eine Logo-Karte inkl. Gap.",
+      "_comment_debug": "true = Detailkarte wird halbtransparent dargestellt (Debugging)."
+    }
+  },
+
+  "availabilityStatus": "FULL",
+  "_comment_availabilityStatus": "Erlaubte Werte: FULL, PARTIAL, NONE",
+  "availability": {
+    "full_remote": 90,
+    "full_onsite": 5,
+    "partial_remote": 90,
+    "partial_onsite": 5,
+    "full_fallback_remote": 95,
+    "full_fallback_onsite": 5,
+    "partial_fallback_remote": 50,
+    "partial_fallback_onsite": 0,
+    "full_onsite_location": "Berlin"
+  },
+
+  "browserWarning": {
+    "_comment": "Konfiguration für die Browser-Kompatibilitäts-Warnung. Zeiten in ms",
+    "autoDismissMs": 5000,
+    "pulseCount": 5,
+    "pulseDurationMs": 500
+  },
+
+  "contactAnimations": {
+    "portrait": "dirk-ulrich-portrait-2-square.webp",
+    "email": "sending-email-2x-3s.mp4",
+    "phone": "business-call.mp4",
+    "location": "work-worldwide.mp4"
+  },
+
+  "_TODO_GLOBE": "Code ist von Hero nach Expertise umgezogen. code|globe Switch nicht mehr nötig. Refactoring!!!",
+  "_comment_aboutVisual": "Erlaubte Werte: 'code' (zeigt das Code-Fenster) oder 'globe' (zeigt den 3D-Globus in TechGlobe.ts)",
+  "aboutVisualType": "globe",
+  "_comment_heroVisual": "Erlaubte Werte: 'code' (zeigt das Code-Fenster) oder 'globe' (zeigt den 3D-Globus in TechGlobe.ts)",
+  "techGlobe": {
+    "_comment_animationTrigger": "Erlaubte Werte: 'hover' (Start bei Mauskontakt, Stopp beim Verlassen) oder 'always' (Dauerrotation)",
+    "animationTrigger": "hover",
+    "rotationSpeed": 0.005
+  },
+
+  "_comment_networkMap": "Einstellungen für die 3D-Netzwerkkarte (NetworkMap.ts)",
+  "_comment_defaultColorPackage": "Der Name des Farbpakets, das standardmäßig verwendet wird (muss exakt einem Namen in colorPackages entsprechen).",
+  "networkMap": {
+    "pulseEnabled": true,
+    "shimmerEnabled": true,
+    "defaultColorPackage": "amber",
+    "lightColorPackage": "white",
+    "lineOpacity": 0.5,
+    "colorPackages": [
+      {
+        "name": "amber",
+        "colors": {
+          "mapPointColor": "#f59e0b",
+          "hubCoreColor": "#fffbeb",
+          "hubAuraColor": "#f59e0b",
+          "lineColor": "#d97706",
+          "dataPacketColor": "#fffbeb",
+          "mainHubRingColor": "#fde047",
+          "mainHubCoreColor": "#ffffff"
+        }
+      },
+      {
+        "name": "white",
+        "colors": {
+          "mapPointColor": "#ffffff",
+          "hubCoreColor": "#ffffff",
+          "hubAuraColor": "#ffffff",
+          "lineColor": "#ffffff",
+          "dataPacketColor": "#ffffff",
+          "mainHubRingColor": "#ffffff",
+          "mainHubCoreColor": "#ffffff"
+        }
+      },
+      {
+        "name": "light",
+        "colors": {
+          "mapPointColor": "#0891b2",
+          "hubCoreColor": "#0e7490",
+          "hubAuraColor": "#0891b2",
+          "lineColor": "#0284c7",
+          "dataPacketColor": "#06b6d4",
+          "mainHubRingColor": "#06b6d4",
+          "mainHubCoreColor": "#0891b2"
+        }
+      },
+      {
+        "name": "sapphire",
+        "colors": {
+          "mapPointColor": "#0284c7",
+          "hubCoreColor": "#0369a1",
+          "hubAuraColor": "#38bdf8",
+          "lineColor": "#0ea5e9",
+          "dataPacketColor": "#0284c7",
+          "mainHubRingColor": "#06b6d4",
+          "mainHubCoreColor": "#0284c7"
+        }
+      },
+      {
+        "name": "ruby",
+        "colors": {
+          "mapPointColor": "#e11d48",
+          "hubCoreColor": "#9f1239",
+          "hubAuraColor": "#fb7185",
+          "lineColor": "#f43f5e",
+          "dataPacketColor": "#be123c",
+          "mainHubRingColor": "#f43f5e",
+          "mainHubCoreColor": "#be123c"
+        }
+      },
+      {
+        "name": "emerald",
+        "colors": {
+          "mapPointColor": "#059669",
+          "hubCoreColor": "#065f46",
+          "hubAuraColor": "#34d399",
+          "lineColor": "#10b981",
+          "dataPacketColor": "#047857",
+          "mainHubRingColor": "#10b981",
+          "mainHubCoreColor": "#047857"
+        }
+      },
+      {
+        "name": "cyan",
+        "colors": {
+          "mapPointColor": "#38bdf8",
+          "hubCoreColor": "#ffffff",
+          "hubAuraColor": "#22d3ee",
+          "lineColor": "#06b6d4",
+          "dataPacketColor": "#ffffff",
+          "mainHubRingColor": "#67e8f9",
+          "mainHubCoreColor": "#ffffff"
+        }
+      }
+    ],
+    "hubs": [
+      { "name": "San Francisco", "lng": -122.4, "lat": 37.7 },
+      { "name": "New York", "lng": -74.0, "lat": 40.7 },
+      { "name": "London", "lng": -0.1, "lat": 51.5 },
+      { "name": "Berlin", "lng": 13.4, "lat": 52.5, "highlight": true },
+      { "name": "Bangalore", "lng": 77.5, "lat": 12.9 },
+      { "name": "Singapur", "lng": 103.8, "lat": 1.3 },
+      { "name": "Tokio", "lng": 139.6, "lat": 35.6 },
+      { "name": "Sydney", "lng": 151.2, "lat": -33.8 },
+      { "name": "São Paulo", "lng": -46.6, "lat": -23.5 }
+    ],
+    "cameraZ": 21,
+    "mapScale": 18,
+    "positioning": {
+      "_comment_right": "Abstand vom RECHTEN Rand in Pixeln. Um die Map weiter nach RECHTS zu schieben, Wert KLEINER (z.B. von 0 auf -20).",
+      "_comment_bottom": "Abstand vom UNTEREN Rand in Pixeln. Um die Map weiter nach UNTEN zu schieben, Wert KLEINER (z.B. von 0 auf -20).",
+      "_comment_width": "Breite der Map in Prozent der Sektion.",
+      "_comment_height": "Höhe der Map in Pixeln.",
+      "right": 25,
+      "top": 220,
+      "width": 90,
+      "height": 600
+    }
+  }
+}

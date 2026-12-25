@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 475" width="360" height="475" fill="currentColor">
+  
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M 86 27 L 175 116 L 86 205" stroke="#E57A1D" stroke-width="52" />    
+    <line x1="222" y1="69" x2="264" y2="27" stroke="#6B8A7E" stroke-width="52" />    
+    <line x1="222" y1="163" x2="264" y2="205" stroke="#5A8AC6" stroke-width="52" />
+  </g>
+  
+  <text x="0" y="388" fill="#436B9E" font-family="Helvetica, Arial, &#39;Liberation Sans&#39;, sans-serif" font-size="108" font-weight="400" letter-spacing="-1.5">Experis</text>  
+  <text x="342" y="324" fill="#436B9E" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="400">®</text>  
+  <text x="0" y="464" fill="#436B9E" font-family="Helvetica, Arial, &#39;Liberation Sans&#39;, sans-serif" font-size="47.5" font-weight="400" letter-spacing="0.2">ManpowerGroup</text>
+</svg>

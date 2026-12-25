@@ -1,0 +1,321 @@
+<article class="article-body w-full">
+
+    <!-- Introduction / Hero Text -->
+    <section>
+        <p>
+            In high-performance backend services, in-memory data sets must be cleaned up regularly – for example, when removing disabled user accounts from a batch processing list.
+            The goal of this task is to filter out all inactive accounts (<code>AccountStatus.DISABLED</code>) from an existing list without unnecessarily allocating new memory on the heap.
+        </p>
+    </section>
+
+    <!-- Main Part of the Article -->
+    <div>
+        <section>
+            <h2>The Problem</h2>
+            <p>
+                Typical standard solutions create a second list for the remaining elements when filtering. With millions of records, however, this causes noticeable memory overhead and requires additional work for the Garbage Collector.
+            </p>
+            <p>
+                How can the cleanup be implemented as an <em>in-place operation</em>
+                <sup>
+                    <button type="button" data-info-template="inplace-explainer" class="info-tooltip-btn" aria-label="What does in-place mean in software development?">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </button>
+                </sup> in order to reduce additional memory from O(N) to O(1)? What performance gain results from this in a direct benchmark?
+            </p>
+        </section>
+
+        <section>
+            <h2>Previous Approach (Stream API)</h2>
+            <p>
+                The classic approach in modern Java uses the Stream API, filters out all active entries, and collects them into a newly instantiated list:
+            </p>
+
+            <div class="code-block" data-language="Java">
+<pre><code><span class="code-block__keyword">public static void</span> <span class="code-block__function">main</span>(<span class="code-block__type">String</span>[] <span class="code-block__text">args</span>) {
+    <span class="code-block__type">List</span>&lt;<span class="code-block__type">UserAccount</span>&gt; <span class="code-block__text">accounts</span> = <span class="code-block__keyword">new</span> <span class="code-block__type">ArrayList</span>&lt;&gt;();
+    <span class="code-block__type">Random</span> <span class="code-block__text">random</span> = <span class="code-block__keyword">new</span> <span class="code-block__type">Random</span>();
+    <span class="code-block__type">IntStream</span>.<span class="code-block__function">rangeClosed</span>(<span class="code-block__number">1</span>, <span class="code-block__number">10_000_000</span>).<span class="code-block__function">forEach</span>(<span class="code-block__text">i</span> -&gt; {
+        <span class="code-block__type">AccountStatus</span> <span class="code-block__text">status</span> = <span class="code-block__text">random</span>.<span class="code-block__function">nextBoolean</span>() ? <span class="code-block__type">AccountStatus</span>.<span class="code-block__constant">DISABLED</span> : <span class="code-block__type">AccountStatus</span>.<span class="code-block__constant">ACTIVE</span>;
+        <span class="code-block__text">accounts</span>.<span class="code-block__function">add</span>(<span class="code-block__keyword">new</span> <span class="code-block__type">UserAccount</span>(<span class="code-block__text">status</span>));
+    });
+
+    <span class="code-block__type">System</span>.<span class="code-block__text">out</span>.<span class="code-block__function">println</span>(<span class="code-block__string">"Classic Stream approach:"</span>);
+    <span class="code-block__function">measurePerformance</span>(<span class="code-block__string">"Stream filter"</span>, () -&gt; <span class="code-block__function">cleanupDisabledAccounts</span>(<span class="code-block__text">accounts</span>));
+}
+
+<span class="code-block__keyword">private static</span> <span class="code-block__type">List</span>&lt;<span class="code-block__type">UserAccount</span>&gt; <span class="code-block__function">cleanupDisabledAccounts</span>(<span class="code-block__type">List</span>&lt;<span class="code-block__type">UserAccount</span>&gt; <span class="code-block__text">accounts</span>) {
+    <span class="code-block__keyword">return</span> <span class="code-block__text">accounts</span>.<span class="code-block__function">stream</span>().<span class="code-block__function">filter</span>(
+            <span class="code-block__text">acc</span> -&gt; <span class="code-block__text">acc</span>.<span class="code-block__text">status</span> == <span class="code-block__type">AccountStatus</span>.<span class="code-block__constant">ACTIVE</span>
+    ).<span class="code-block__function">toList</span>();
+}
+
+<span class="code-block__comment">// Implement in-place optimization</span>
+<span class="code-block__keyword">private static</span> <span class="code-block__type">List</span>&lt;<span class="code-block__type">UserAccount</span>&gt; <span class="code-block__function">cleanupDisabledAccountsInPlace</span>(<span class="code-block__type">List</span>&lt;<span class="code-block__type">UserAccount</span>&gt; <span class="code-block__text">accounts</span>) {
+}
+
+<span class="code-block__keyword">public static class</span> <span class="code-block__type">UserAccount</span> {
+    <span class="code-block__type">AccountStatus</span> <span class="code-block__text">status</span>;
+    <span class="code-block__keyword">public</span> <span class="code-block__function">UserAccount</span>(<span class="code-block__type">AccountStatus</span> <span class="code-block__text">status</span>) { <span class="code-block__keyword">this</span>.<span class="code-block__text">status</span> = <span class="code-block__text">status</span>; }
+    <span class="code-block__keyword">public boolean</span> <span class="code-block__function">isActive</span>() { <span class="code-block__keyword">return</span> <span class="code-block__text">status</span> == <span class="code-block__type">AccountStatus</span>.<span class="code-block__constant">ACTIVE</span>; }
+}
+
+<span class="code-block__keyword">enum</span> <span class="code-block__type">AccountStatus</span> {
+    <span class="code-block__constant">ACTIVE</span>,
+    <span class="code-block__constant">DISABLED</span>
+}</code></pre>
+            </div>
+
+            <p>
+                The key point lies in the method <em><code>cleanupDisabledAccounts()</code></em>:
+            </p>
+
+            <!-- Code Block 1b: Isolated Method -->
+            <div class="code-block" data-language="Java">
+<pre><code><span class="code-block__keyword">private static</span> <span class="code-block__type">List</span>&lt;<span class="code-block__type">UserAccount</span>&gt; <span class="code-block__function">cleanupDisabledAccounts</span>(<span class="code-block__type">List</span>&lt;<span class="code-block__type">UserAccount</span>&gt; <span class="code-block__text">accounts</span>) {
+    <span class="code-block__keyword">return</span> <span class="code-block__text">accounts</span>.<span class="code-block__function">stream</span>().<span class="code-block__function">filter</span>(
+            <span class="code-block__text">acc</span> -&gt; <span class="code-block__text">acc</span>.<span class="code-block__text">status</span> == <span class="code-block__type">AccountStatus</span>.<span class="code-block__constant">ACTIVE</span>
+    ).<span class="code-block__function">toList</span>();
+}</code></pre>
+            </div>
+
+            <p>
+                Calling <code>.toList()</code> creates an entirely new list on the heap. The memory usage grows proportionally to the number of elements (O(N)). An <em>in-place</em> algorithm eliminates this memory overhead by rearranging the data directly within the existing array (O(1)).
+            </p>
+
+            <p><strong>Time complexity:</strong> O(N), since each element of the list must be checked exactly once.</p>
+            <p><strong>Space complexity:</strong> O(N), since a new list construct is created for the filtered objects.</p>
+        </section>
+
+        <!-- Excursion: Complexity explained in plain terms -->
+        <aside class="article-excursion my-8">
+            <div class="flex items-center space-x-2 text-sky-500 dark:text-sky-400 font-semibold text-lg mb-4">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>Background: Memory complexity O(N) vs. O(1)</span>
+            </div>
+            <p>
+                Landau notation (big O notation) describes how strongly resource requirements scale as the input size N increases:
+            </p>
+            <ul>
+                <li>
+                    <strong>O(N) – Linear memory usage:</strong> For each record, you need a proportional amount of additional memory.
+                    <br/><em>Example:</em> If the data volume doubles from 50 to 100 million accounts, the memory required for the result list also doubles.
+                </li>
+                <li>
+                    <strong>O(1) – Constant memory usage:</strong> The additional memory consumed remains constant – regardless of whether the list contains 10 or 100 million elements.
+                    <br/><em>Example:</em> Only two primitive index variables (pointers) are kept on the stack to move elements within the original list.
+                </li>
+            </ul>
+            <div class="pt-4 text-xs border-t border-sky-200 dark:border-sky-900/40 mt-4">
+                For a deeper dive into complexity analysis, see the article
+                <a href="https://www.happycoders.eu/de/algorithmen/o-notation-zeitkomplexitaet/" target="_blank" rel="noopener noreferrer" class="text-sky-600 dark:text-sky-400 hover:underline">
+                    O-Notation (Big O) and Complexity Classes
+                </a>.
+            </div>
+        </aside>
+
+        <!-- Solution -->
+        <section>
+            <h2>The <em>In-Place</em> Solution (Two-Pointer Pattern)</h2>
+            <p>
+                Instead of removing elements one by one with <code>list.remove()</code> (which, for an <code>ArrayList</code>, results in expensive O(N&sup2;) runtime behavior due to the constant shifting of subsequent elements), we use the <strong>read-write pointer pattern (two-pointer pattern)</strong>.
+            </p>
+
+            <div class="article-howto">
+                <p class="font-semibold mb-2">How the algorithm works:</p>
+                <p class="mb-0">
+                    We traverse the list in a single pass and overwrite inactive entries directly with subsequent active elements:
+                </p>
+            </div>
+
+            <ul>
+                <li>
+                    <strong>Write pointer (<code>writeIndex</code>):</strong> Starts at index 0 and marks the next target position for a valid (active) account.
+                </li>
+                <li>
+                    <strong>Read pointer (<code>readIndex</code>):</strong> Traverses the list continuously from start to end and checks the status of each entry.
+                </li>
+            </ul>
+
+            <p>
+                As soon as <code>readIndex</code> encounters an active account, it is copied to the position of <code>writeIndex</code> and <code>writeIndex</code> is incremented by 1. Inactive accounts are simply skipped by the read pointer.
+            </p>
+            <p>
+                Finally, <code>accounts.subList(0, writeIndex);</code> creates a view
+                <sup>
+                    <button type="button" data-info-template="view-explainer" class="info-tooltip-btn" aria-label="What does view mean in Java?">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </button>
+                </sup> of the active subsection – without creating a new list in memory.
+            </p>
+
+            <!-- Code Block 2: In-Place Implementation -->
+            <div class="code-block" data-language="Java">
+<pre><code><span class="code-block__keyword">public static</span> <span class="code-block__type">List</span>&lt;<span class="code-block__type">UserAccount</span>&gt; <span class="code-block__function">cleanupDisabledAccountsInPlace</span>(<span class="code-block__type">List</span>&lt;<span class="code-block__type">UserAccount</span>&gt; <span class="code-block__text">accounts</span>) {
+    <span class="code-block__keyword">int</span> <span class="code-block__text">writeIndex</span> = <span class="code-block__number">0</span>;
+    <span class="code-block__keyword">for</span> (<span class="code-block__keyword">int</span> <span class="code-block__text">readIndex</span> = <span class="code-block__number">0</span>; <span class="code-block__text">readIndex</span> &lt; <span class="code-block__text">accounts</span>.<span class="code-block__function">size</span>(); <span class="code-block__text">readIndex</span>++) {
+        <span class="code-block__type">UserAccount</span> <span class="code-block__text">account</span> = <span class="code-block__text">accounts</span>.<span class="code-block__function">get</span>(<span class="code-block__text">readIndex</span>);
+        <span class="code-block__keyword">if</span> (<span class="code-block__text">account</span>.<span class="code-block__function">isActive</span>()) {
+            <span class="code-block__text">accounts</span>.<span class="code-block__function">set</span>(<span class="code-block__text">writeIndex</span>, <span class="code-block__text">account</span>);
+            <span class="code-block__text">writeIndex</span>++;
+        }
+    }
+    <span class="code-block__keyword">return</span> <span class="code-block__text">accounts</span>.<span class="code-block__function">subList</span>(<span class="code-block__number">0</span>, <span class="code-block__text">writeIndex</span>);
+}</code></pre>
+            </div>
+
+            <p><strong>Time complexity:</strong> O(N) – a single linear pass through the array.</p>
+            <p><strong>Space complexity:</strong> O(1) – memory usage is limited to the counter <code>writeIndex</code>.</p>
+        </section>
+
+        <!-- Benchmarking -->
+        <section>
+            <h2>Performance &amp; Memory Measurement</h2>
+            <p>
+                Using the measurement method integrated into the application, the following results are obtained with <strong>10 million test records</strong> in a direct comparison:
+            </p>
+
+            <!-- Code Block 3: Benchmark Code -->
+            <div class="code-block" data-language="Java">
+<pre><code><span class="code-block__keyword">public static void</span> <span class="code-block__function">measurePerformance</span>(<span class="code-block__type">String</span> <span class="code-block__text">label</span>, <span class="code-block__type">Runnable</span> <span class="code-block__text">task</span>) {
+    <span class="code-block__type">System</span>.<span class="code-block__function">gc</span>();
+    <span class="code-block__type">Runtime</span> <span class="code-block__text">runtime</span> = <span class="code-block__type">Runtime</span>.<span class="code-block__function">getRuntime</span>();
+    <span class="code-block__keyword">long</span> <span class="code-block__text">memBefore</span> = <span class="code-block__text">runtime</span>.<span class="code-block__function">totalMemory</span>() - <span class="code-block__text">runtime</span>.<span class="code-block__function">freeMemory</span>();
+    <span class="code-block__keyword">long</span> <span class="code-block__text">start</span> = <span class="code-block__type">System</span>.<span class="code-block__function">currentTimeMillis</span>();
+
+    <span class="code-block__text">task</span>.<span class="code-block__function">run</span>();
+
+    <span class="code-block__keyword">long</span> <span class="code-block__text">duration</span> = <span class="code-block__type">System</span>.<span class="code-block__function">currentTimeMillis</span>() - <span class="code-block__text">start</span>;
+    <span class="code-block__keyword">long</span> <span class="code-block__text">memAfter</span> = <span class="code-block__text">runtime</span>.<span class="code-block__function">totalMemory</span>() - <span class="code-block__text">runtime</span>.<span class="code-block__function">freeMemory</span>();
+
+    <span class="code-block__type">System</span>.<span class="code-block__text">out</span>.<span class="code-block__function">println</span>(<span class="code-block__text">label</span> + <span class="code-block__string">":"</span>);
+    <span class="code-block__type">System</span>.<span class="code-block__text">out</span>.<span class="code-block__function">println</span>(<span class="code-block__string">"  Runtime: "</span> + <span class="code-block__text">duration</span> + <span class="code-block__string">" ms"</span>);
+    <span class="code-block__type">System</span>.<span class="code-block__text">out</span>.<span class="code-block__function">println</span>(<span class="code-block__string">"  Additional memory: "</span> + <span class="code-block__type">String</span>.<span class="code-block__function">format</span>(<span class="code-block__string">"%.1f"</span>, (<span class="code-block__text">memAfter</span> - <span class="code-block__text">memBefore</span>) / (<span class="code-block__number">1024.0</span> * <span class="code-block__number">1024.0</span>)) + <span class="code-block__string">" MB"</span>);
+}</code></pre>
+            </div>
+
+            <!-- Measurement Results Container -->
+            <div class="article-benchmark">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h3 class="text-lg font-bold m-0">Measurement Results (10M records)</h3>
+                    <span class="text-xs font-mono text-slate-600 dark:text-slate-400 bg-slate-200 dark:bg-slate-800 px-2.5 py-1 rounded border border-slate-300 dark:border-slate-700">OpenJDK 25.0.2</span>
+                </div>
+
+                <p class="mb-6">
+                    Direct comparison of execution time and memory usage with <strong>10,000,000 test records</strong> in memory:
+                </p>
+
+                <!-- KPI Cards -->
+                <div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <!-- In-Place -->
+                    <div class="rounded-lg border border-emerald-300 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-950/20 p-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-semibold text-emerald-700 dark:text-emerald-400">In-Place optimization</span>
+                            <span class="rounded bg-emerald-200 dark:bg-emerald-500/20 px-2 py-0.5 text-xs font-bold text-emerald-800 dark:text-emerald-300">~14.6% faster</span>
+                        </div>
+                        <div class="mt-2 text-3xl font-extrabold">70 <span class="text-lg font-normal text-slate-500 dark:text-slate-400">ms</span></div>
+                        <div class="mt-3 pt-3 border-t border-emerald-200 dark:border-emerald-500/20 flex items-center justify-between text-xs">
+                            <span>Additional memory:</span>
+                            <span class="font-mono font-bold text-emerald-700 dark:text-emerald-400">0.0 MB</span>
+                        </div>
+                        <p class="mt-1 text-[11px] text-slate-500 dark:text-slate-400">Read/write pointers • O(1) additional memory</p>
+                    </div>
+
+                    <!-- Stream -->
+                    <div class="rounded-lg border border-slate-300 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/40 p-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-semibold text-slate-700 dark:text-slate-300">Stream filter (.toList())</span>
+                            <span class="rounded bg-slate-200 dark:bg-slate-700/50 px-2 py-0.5 text-xs text-slate-600 dark:text-slate-400">Baseline</span>
+                        </div>
+                        <div class="mt-2 text-3xl font-extrabold">82 <span class="text-lg font-normal text-slate-500 dark:text-slate-400">ms</span></div>
+                        <div class="mt-3 pt-3 border-t border-slate-300 dark:border-slate-700/50 flex items-center justify-between text-xs">
+                            <span>Additional memory:</span>
+                            <span class="font-mono text-amber-600 dark:text-amber-400">74.0 MB</span>
+                        </div>
+                        <p class="mt-1 text-[11px] text-slate-500 dark:text-slate-400">Creates a new list • O(N) memory usage</p>
+                    </div>
+                </div>
+
+                <!-- Collapsible Console Log -->
+                <details class="group rounded-lg border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-950">
+                    <summary class="flex cursor-pointer items-center justify-between p-4 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+                        <span>Show original console output (Run: InPlaceOptimizationDemo)</span>
+                        <span class="text-xs text-slate-500 group-open:hidden">▼</span>
+                        <span class="hidden text-xs text-slate-500 group-open:inline">▲</span>
+                    </summary>
+                    <div class="border-t border-slate-300 dark:border-slate-800 p-4 font-mono text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed overflow-x-auto">
+<pre class="text-slate-700 dark:text-slate-300"><code><span class="console-log__muted">Generating 10_000_000 test records...</span>
+
+<span class="console-log__stream">Classic stream filter approach:</span>
+  Runtime: <span class="console-log__time-stream">82 ms</span>
+  Additional memory: <span class="console-log__mem-stream">74.0 MB</span>
+
+<span class="console-log__inplace">In-place optimization:</span>
+  Runtime: <span class="console-log__time-inplace">70 ms</span>
+  Additional memory: <span class="console-log__mem-inplace">0.0 MB</span>
+
+<span class="console-log__verify">Verification: Stream = 4998609 accounts, In-place = 4998609 accounts</span>
+
+<span class="console-log__muted">Process finished with exit code 0</span></code></pre>
+                    </div>
+                </details>
+            </div>
+        </section>
+    </div>
+
+</article>
+
+<!-- Content for info dialog about "in-place" -->
+<template id="inplace-explainer" data-title="What does &ldquo;in-place&rdquo; mean in software development?">
+    <p>
+        An <strong>in-place algorithm</strong> processes data structures directly at their original address in memory instead of creating a new target object.
+    </p>
+
+    <div class="info-modal__panel">
+        <h4 class="info-modal__panel-title">Advantages at a glance:</h4>
+        <ul>
+            <li>
+                <strong>Minimal additional memory O(1):</strong> Memory usage remains constant, as only primitive counter variables are needed.
+            </li>
+            <li>
+                <strong>Relief for the Garbage Collector:</strong> Since no millions of new objects are created, no GC pauses occur.
+            </li>
+        </ul>
+    </div>
+</template>
+
+<!-- Content for info dialog about "view" -->
+<template id="view-explainer" data-title="What does &ldquo;view&rdquo; actually mean in Java?">
+    <p>
+        In Java, a <strong>view</strong> is not an independent data container, but a <strong>window onto already existing data</strong> in memory.
+    </p>
+
+    <div class="info-modal__panel">
+        <h4 class="info-modal__panel-title">Properties of <code>subList()</code> in the code:</h4>
+        <ul>
+            <li>
+                <strong>No copying (O(1)):</strong> No new array is allocated and no element is copied in memory.
+            </li>
+            <li>
+                <strong>Lightweight wrapper object:</strong> Java only creates a slim reference with a start (<code>0</code>) and end index (<code>writeIndex</code>).
+            </li>
+            <li>
+                <strong>Direct pass-through:</strong> Read and write accesses to the sublist are transparently forwarded to the underlying original array.
+            </li>
+        </ul>
+    </div>
+
+    <div class="info-modal__panel">
+        <h4 class="info-modal__panel-title">Comparison analogy</h4>
+        <ul>
+            <li><strong>Copy (e.g. <code>.toList()</code>):</strong> You reprint a selection of pages from a folder. This consumes fresh paper and time.</li>
+            <li><strong>View (<code>subList()</code>):</strong> You simply place a bookmark in the folder. The content remains unchanged; you only look at the section before the marker.</li>
+        </ul>
+    </div>
+</template>
