@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 0 1110 140">
+  <defs>
+    <style>
+      .wordmark {
+        font-family: Georgia, "Times New Roman", "Liberation Serif", serif;
+        font-weight: 700;
+        font-size: 76px;
+        letter-spacing: 3px;
+        fill: #afafaf;
+      }
+    </style>
+  </defs>
+
+  
+  <text x="645" y="96" text-anchor="end" class="wordmark">GRUNDKREDIT</text>
+
+  
+  <g fill="#afafaf" transform="translate(662, 22)">
+    
+    <polygon points="0,12 43,12 47,20 4,20" />
+    <polygon points="6,25 49,25 53,33 10,33" />
+    <polygon points="12,38 55,38 59,46 16,46" />
+    
+    <polygon points="99,12 142,12 138,20 95,20" />
+    <polygon points="93,25 136,25 132,33 89,33" />
+    <polygon points="87,38 130,38 126,46 83,46" />
+    
+    <polygon points="36,0 59,0 71,44 83,0 106,0 71,106" />
+  </g>
+
+  
+  <text x="822" y="96" text-anchor="start" class="wordmark">BANK</text>
+</svg>

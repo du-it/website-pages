@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 260" width="980" height="260" role="img" aria-label="SDC GmbH Software Development &amp; Consulting">
+  <defs>
+    
+    <clipPath id="clip-s-right">
+      <rect x="785" y="10" width="120" height="120" />
+    </clipPath>
+    <clipPath id="clip-c-left">
+      <rect x="690" y="130" width="76" height="120" />
+    </clipPath>
+    <clipPath id="clip-d-left">
+      <rect x="830" y="70" width="74" height="120" />
+    </clipPath>
+    
+    <path id="glyph-s" d="
+      M 862 46
+      C 860 28 840 20 813 20
+      C 782 20 762 31 760 47
+      C 758 63 773 70 801 75
+      C 818 78 823 81 822 86
+      C 821 91 813 94 801 94
+      C 789 94 781 90 780 83
+      L 747 83
+      C 748 103 769 113 800 113
+      C 834 113 857 101 859 83
+      C 861 66 845 58 815 53
+      C 799 50 794 48 795 43
+      C 796 39 803 36 813 36
+      C 824 36 831 40 832 46
+      Z" />
+
+    <path id="glyph-c" d="
+      M 836 168
+      C 833 147 812 136 781 136
+      C 741 136 713 156 710 185
+      C 707 214 730 233 770 233
+      C 803 233 827 221 833 200
+      L 798 200
+      C 794 209 784 214 772 214
+      C 753 214 743 203 745 185
+      C 747 166 760 155 779 155
+      C 791 155 799 160 801 168
+      Z" />
+
+    <path id="glyph-d" d="
+      M 852 86
+      L 908 86
+      C 946 86 967 104 963 134
+      C 959 164 934 182 896 182
+      L 840 182
+      Z
+      M 883 105
+      L 876 163
+      L 896 163
+      C 917 163 928 152 930 134
+      C 932 116 923 105 902 105
+      Z" />
+  </defs>
+
+  
+  <line x1="20" y1="132" x2="758" y2="132" stroke="#002B5C" stroke-width="3.2" stroke-linecap="round" />
+
+  
+  <g fill="#002B5C" font-family="&#39;Futura&#39;, &#39;Century Gothic&#39;, &#39;Trebuchet MS&#39;, &#39;Segoe UI&#39;, sans-serif" font-style="italic" font-size="37" letter-spacing="0.6">
+    <text x="676" y="114" text-anchor="end">SDC GmbH Software</text>
+    <text x="676" y="174" text-anchor="end">Development &amp; Consulting</text>
+  </g>
+
+  
+  <g stroke="#002B5C" stroke-width="3.2" stroke-linejoin="round">
+    
+    <use href="#glyph-s" fill="none" />
+    <use href="#glyph-s" fill="#002B5C" clip-path="url(#clip-s-right)" />
+
+    
+    <use href="#glyph-c" fill="none" />
+    <use href="#glyph-c" fill="#002B5C" clip-path="url(#clip-c-left)" />
+
+    
+    <use href="#glyph-d" fill="none" fill-rule="evenodd" />
+    <use href="#glyph-d" fill="#002B5C" fill-rule="evenodd" clip-path="url(#clip-d-left)" />
+  </g>
+</svg>

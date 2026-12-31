@@ -1,0 +1,63 @@
+{
+  "title": "Help",
+  "placeholder": "Question about using the site …",
+  "send": "Send",
+  "close": "Close",
+  "fallback": "I haven't found a direct answer to that.",
+  "aiOffer": "Would you like to use the local AI in your browser? This requires a one-time download of a larger model (several hundred MB). Afterwards it is stored in the browser cache, which the browser may clear again. Your questions stay on your device.",
+  "aiLoad": "Load Local AI",
+  "aiNotNow": "Not now",
+  "webgpuUnavailable": "I noticed you are using {browser}. This browser does not provide the WebGPU API, so local AI is currently not possible here.",
+  "webgpuUpdateHint": "A newer browser version may support WebGPU. Whether you want to or can update is your decision—for example, compliance rules may prevent it. Without local AI, I will keep helping with the existing answers. For anything else, you can reach Dirk by email.",
+  "webgpuUpdateLink": "Download the latest version of {browser}",
+  "tooltip": "Ask me, I du-it!",
+  "statusSearching": "Searching …",
+  "statusNotFound": "No answer found",
+  "statusHappy": "Let’s keep going!",
+  "browserUnknown": "your browser",
+  "aiComingSoon": "The local AI is still in progress. Until then, I am happy to help with the existing answers; for anything else, you can reach Dirk by email.",
+  "answers": {
+    "chat": {
+      "text": "That is me, the help chat. You open me via the button with the mascot {image}. It sits either in the bottom right or, while the shortlist is active, on the left in the navigation. Just ask me questions about using this site, for example about the shortlist, the color scheme or the language. I answer from a fixed knowledge base, and your questions stay on your device.",
+      "image": "/assets/images/help/chat-button.svg",
+      "alt": "Button with the mascot of the help chat"
+    },
+    "shortlist": {
+      "text": "You can open the shortlist by clicking the round button with the bookmark icon {image}. It's located either in the bottom-right corner or, when the chat is active, on the left side of the navigation bar. Clicking it opens the overview of your saved projects and notes. The two small numbers ('satellites') next to the button show, separately, how many projects and how many notes you've saved.",
+      "image": "/assets/images/help/shortlist-button.svg",
+      "alt": "Round button with a bookmark icon and two small numbers for saved projects and notes"
+    },
+    "theme": "Switch between Dark and Light modes using the Theme toggle in the navigation.",
+    "language": "You can switch languages using the language ring (DE/EN) in the navigation.",
+    "navigation": "You’ll find the navigation at the top (mobile) or on the left (desktop). It leads to About, Expertise, Projects, Blog, and Contact.",
+    "projects": "You can search and filter the project history; clicking opens the details view.",
+    "blog": "In the blog, you can filter and search articles by category.",
+    "contact": "Contact: by email only, you will find the address in the footer and the imprint.",
+    "mobile": "Brief flickering when switching between the light and dark color scheme can happen on tablets and phones, including current devices. The switch itself is designed as a smooth transition over {configSeconds:features.themeTransitionDuration} seconds, during which displays might visibly readjust (flickering). It is often caused by adaptive display settings, such as adaptive brightness or an adaptive refresh rate adjusting during the color change. If it bothers you, you can try turning off adaptive brightness in your device display settings or set a fixed refresh rate. The site itself switches the color scheme without reloading, so prolonged flickering longer than the configured {configSeconds:features.themeTransitionDuration} seconds or a white flash would not be normal. In that case, feel free to email Dirk with your device and browser so he can look into it.",
+    "technologies": "Areas of expertise: Java, Spring Boot, microservices, hexagonal architecture, cloud (AWS/Azure), TDD, and AI/LLM.",
+    "availability": "Current availability (remote/hybrid/onsite) is listed in the About section.",
+    "about": "Dirk Ulrich is a freelance senior Java backend & cloud software developer with experience dating back to 1998."
+  },
+  "webgpuNoAdapter": "Your browser ({browser}) supports WebGPU in principle, but does not provide a usable graphics adapter. That is why local AI is currently not possible here. This is not about your browser version, and updating would not change it.",
+  "webgpuNoAdapterHint": "Possible causes: hardware acceleration is disabled in the browser settings, your graphics card or driver is on a blocklist, or you are using remote desktop or a virtual machine. In Chrome and Edge, chrome://gpu shows the exact status. Whether you want to or can change any of this is your decision, for example compliance rules may prevent it. Without local AI, I will keep helping with the existing answers. For anything else, you can reach Dirk by email.",
+  "webgpuInsecureContext": "WebGPU is only available in secure contexts, meaning HTTPS or localhost. This page is not running in such a context right now, so local AI is not possible here.",
+  "webgpuSoftwareRendering": "I found the cause: your browser ({browser}) is currently rendering in software, hardware acceleration is disabled. That is why it provides no WebGPU adapter and local AI is not possible here. This is not about your browser version.",
+  "webgpuSoftwareRenderingHint": "Solution: enable “Use graphics acceleration when available” under “System” in the browser settings and restart the browser. In Chrome this is at chrome://settings/system, in Edge at edge://settings/system. If the option is already on, a device policy may be disabling acceleration, in which case you or your IT decide whether that may change. Without local AI, I will keep helping with the existing answers. For anything else, you can reach Dirk by email.",
+  "webgpuAdapterBlocked": "I narrowed down the cause: your browser ({browser}) uses the graphics card but refuses the WebGPU adapter. This happens when the graphics card or driver is on a blocklist. This is not about your browser version.",
+  "webgpuAdapterBlockedHint": "Solution: update the graphics driver and restart the browser. In Chrome and Edge, chrome://gpu shows the exact block reason in the WebGPU line. Whether you want to or can update drivers is your decision, for example compliance rules may prevent it. Without local AI, I will keep helping with the existing answers. For anything else, you can reach Dirk by email.",
+  "clarify": "I have two possible topics for that. Which do you mean?",
+  "topics": {
+    "shortlist": "Shortlist",
+    "chat": "Help chat",
+    "theme": "Color scheme",
+    "language": "Language",
+    "navigation": "Navigation",
+    "projects": "Projects",
+    "blog": "Blog",
+    "contact": "Contact",
+    "mobile": "Mobile / tablet",
+    "technologies": "Technologies",
+    "availability": "Availability",
+    "about": "About Dirk"
+  }
+}

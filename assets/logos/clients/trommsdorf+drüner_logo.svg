@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 200" width="980" height="200" role="img" aria-label="trommsdorff + drüner – innovation + marketing consultants">
+  
+  <path d="M 0 0 H 150 L 200 50 V 200 H 0 Z" fill="#1CA9F4" />
+
+  
+  <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    
+    <path d="
+      M 47 44
+      H 70
+      V 65
+      H 84
+      V 78
+      H 70
+      V 142
+      C 70 148 73 151 79 151
+      H 85
+      V 165
+      H 73
+      C 55 165 47 157 47 139
+      V 78
+      H 36
+      V 65
+      H 47
+      Z" />
+
+    
+    <path fill-rule="evenodd" d="
+      M 129 41
+      H 152
+      V 165
+      H 130
+      V 158
+      C 125 163 118 166 111 166
+      C 98 166 93 158 93 142
+      V 86
+      C 93 70 98 63 112 63
+      C 119 63 125 65 129 69
+      Z
+      M 129 81
+      C 126 78 123 77 120 77
+      C 116 77 115 80 115 87
+      V 141
+      C 115 148 116 151 120 151
+      C 123 151 126 150 129 147
+      Z" />
+  </g>
+
+  
+  <text x="256" y="138" fill="#000000" font-family="&#39;DIN Condensed&#39;, &#39;Roboto Condensed&#39;, &#39;Arial Narrow&#39;, sans-serif" font-weight="700" font-size="88" letter-spacing="-0.5">trommsdorff + drüner</text>
+
+  
+  <text x="258" y="188" fill="#8E9092" font-family="&#39;DIN Condensed&#39;, &#39;Roboto Condensed&#39;, &#39;Arial Narrow&#39;, sans-serif" font-weight="500" font-size="45" letter-spacing="0.2">innovation + marketing consultants</text>
+</svg>

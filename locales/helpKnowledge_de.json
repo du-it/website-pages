@@ -1,0 +1,63 @@
+{
+  "title": "Hilfe",
+  "placeholder": "Frage zur Bedienung der Seite …",
+  "send": "Senden",
+  "close": "Schließen",
+  "fallback": "Dazu habe ich keine direkte Antwort gefunden.",
+  "aiOffer": "Möchtest du die lokale KI in deinem Browser nutzen? Dafür muss einmalig ein größeres Modell heruntergeladen werden (mehrere hundert MB). Danach liegt es im Browser-Cache, der aber vom Browser wieder gelöscht werden kann. Deine Fragen bleiben dabei auf deinem Gerät.",
+  "aiLoad": "Lokale KI laden",
+  "aiNotNow": "Nicht jetzt",
+  "webgpuUnavailable": "Ich habe festgestellt, dass du {browser} verwendest. Dieser Browser stellt die WebGPU-Schnittstelle nicht bereit, deshalb ist die lokale KI hier aktuell nicht möglich.",
+  "webgpuUpdateHint": "Eine aktuellere Browser-Version kann WebGPU unterstützen. Ob du aktualisieren willst oder kannst, entscheidest du – zum Beispiel kann das aus Compliance-Gründen nicht möglich sein. Ohne lokale KI helfe ich dir weiter mit den vorhandenen Antworten. Für alles Weitere erreichst du Dirk per E-Mail.",
+  "webgpuUpdateLink": "Aktuelle Version von {browser} herunterladen",
+  "tooltip": "Ask me, I du-it!",
+  "statusSearching": "Ich suche …",
+  "statusNotFound": "Keine Antwort gefunden",
+  "statusHappy": "Weiter geht’s!",
+  "browserUnknown": "deinen Browser",
+  "aiComingSoon": "Die lokale KI ist noch in Arbeit. Bis dahin helfe ich dir gern mit den vorhandenen Antworten weiter, für alles Weitere erreichst du Dirk per E-Mail.",
+  "answers": {
+    "chat": {
+      "text": "Das bin ich, der Hilfe-Chat. Du öffnest mich über den Button mit dem Maskottchen {image}. Er sitzt entweder unten rechts oder, wenn die Shortlist aktiv ist, links in der Navigation. Stell mir einfach Fragen zur Bedienung dieser Seite, zum Beispiel zur Shortlist, zum Farbschema oder zur Sprache. Ich antworte aus einer festen Wissensbasis, deine Fragen bleiben dabei auf deinem Gerät.",
+      "image": "/assets/images/help/chat-button.svg",
+      "alt": "Button mit dem Maskottchen des Hilfe-Chats"
+    },
+    "shortlist": {
+      "text": "Die Shortlist öffnest du über den runden Button mit dem Lesezeichen-Symbol {image}. Er sitzt entweder unten rechts oder, wenn der Chat aktiv ist, links in der Navigation. Ein Klick öffnet die Übersicht mit deinen gemerkten Projekten und Notizen. Die beiden kleinen Zahlen (\"Satelliten\") am Button zeigen getrennt, wie viele Projekte und wie viele Notizen du gespeichert hast.",
+      "image": "/assets/images/help/shortlist-button.svg",
+      "alt": "Runder Button mit Lesezeichen-Symbol und zwei kleinen Zahlen für gespeicherte Projekte und Notizen"
+    },
+    "theme": "Den Dark/Light-Modus wechselst du über den Theme-Toggle in der Navigation.",
+    "language": "Die Sprache wechselst du über den Language-Ring (DE/EN) in der Navigation.",
+    "navigation": "Die Navigation findest du oben (mobil) bzw. links (Desktop). Sie führt zu About, Expertise, Projekte, Blog und Kontakt.",
+    "projects": "In der Projekthistorie kannst du suchen und filtern; ein Klick öffnet die Detailansicht.",
+    "blog": "Im Blog kannst du Artikel nach Kategorien filtern und durchsuchen.",
+    "contact": "Kontakt: ausschließlich per E-Mail, die Adresse findest du im Footer und im Impressum.",
+    "mobile": "Ein kurzes Flackern beim Wechsel zwischen hellem und dunklem Farbschema kommt auf Tablets und Handys vor, auch auf aktuellen Geräten. Der Wechsel selbst ist als weicher Übergang über {configSeconds:features.themeTransitionDuration} Sekunden angelegt, währenddessen kann es vorkommen, dass Anzeigen sichtbar nachregeln. Häufig liegt es an adaptiven Anzeige-Einstellungen des Geräts, zum Beispiel adaptiver Helligkeit oder adaptiver Bildwiederholrate, die beim Farbwechsel nachregeln. Wenn es dich stört, kannst du in den Anzeige-Einstellungen deines Geräts die adaptive Helligkeit testweise ausschalten oder die Bildwiederholrate fest einstellen. Die Seite selbst wechselt das Farbschema ohne Neuladen, ein längeres Flackern als die eingestellten {configSeconds:features.themeTransitionDuration} Sekunden oder ein Weißblitz wäre nicht normal. Dann schreib Dirk gern eine E-Mail mit Gerät und Browser, dann schaut er sich das an.",
+    "technologies": "Schwerpunkte: Java, Spring Boot, Microservices, Hexagonale Architektur, Cloud (AWS/Azure), TDD und KI/LLM.",
+    "availability": "Die aktuelle Verfügbarkeit (Remote/Hybrid/Onsite) steht im About-Bereich.",
+    "about": "Dirk Ulrich ist freiberuflicher Senior Java Backend & Cloud Softwareentwickler mit Erfahrung seit 1998."
+  },
+  "webgpuNoAdapter": "Dein Browser ({browser}) unterstützt WebGPU grundsätzlich, stellt aber keinen nutzbaren Grafik-Adapter bereit. Deshalb ist die lokale KI hier aktuell nicht möglich. An der Browser-Version liegt das nicht, ein Update würde daran nichts ändern.",
+  "webgpuNoAdapterHint": "Mögliche Ursachen: Die Hardwarebeschleunigung ist in den Browser-Einstellungen deaktiviert, Grafikkarte oder Treiber stehen auf einer Sperrliste, oder du bist per Remote-Desktop beziehungsweise in einer virtuellen Maschine unterwegs. In Chrome und Edge zeigt chrome://gpu den genauen Status. Ob du daran etwas ändern willst oder kannst, entscheidest du, zum Beispiel kann das aus Compliance-Gründen nicht möglich sein. Ohne lokale KI helfe ich dir weiter mit den vorhandenen Antworten. Für alles Weitere erreichst du Dirk per E-Mail.",
+  "webgpuInsecureContext": "WebGPU wird nur in sicheren Kontexten angeboten, also über HTTPS oder localhost. Diese Seite läuft gerade nicht in einem solchen Kontext, deshalb ist die lokale KI hier nicht möglich.",
+  "webgpuSoftwareRendering": "Ich habe die Ursache ermittelt: Dein Browser ({browser}) rendert aktuell per Software, die Hardwarebeschleunigung ist deaktiviert. Deshalb stellt er keinen WebGPU-Adapter bereit und die lokale KI ist hier nicht möglich. An der Browser-Version liegt das nicht.",
+  "webgpuSoftwareRenderingHint": "Lösung: In den Browser-Einstellungen unter „System“ die Option „Grafikbeschleunigung verwenden, falls verfügbar“ aktivieren und den Browser neu starten. In Chrome erreichst du das über chrome://settings/system, in Edge über edge://settings/system. Ist die Option bereits aktiv, kann eine Richtlinie deines Geräts die Beschleunigung abschalten, dann entscheidest du beziehungsweise deine IT, ob das geändert werden darf. Ohne lokale KI helfe ich dir weiter mit den vorhandenen Antworten. Für alles Weitere erreichst du Dirk per E-Mail.",
+  "webgpuAdapterBlocked": "Ich habe die Ursache eingegrenzt: Dein Browser ({browser}) nutzt die Grafikkarte, verweigert aber den WebGPU-Adapter. Das passiert, wenn Grafikkarte oder Treiber auf einer Sperrliste stehen. An der Browser-Version liegt das nicht.",
+  "webgpuAdapterBlockedHint": "Lösung: Grafiktreiber aktualisieren und den Browser neu starten. In Chrome und Edge zeigt chrome://gpu in der WebGPU-Zeile den genauen Sperrgrund. Ob du Treiber aktualisieren willst oder kannst, entscheidest du, zum Beispiel kann das aus Compliance-Gründen nicht möglich sein. Ohne lokale KI helfe ich dir weiter mit den vorhandenen Antworten. Für alles Weitere erreichst du Dirk per E-Mail.",
+  "clarify": "Dazu habe ich zwei mögliche Themen. Welches meinst du?",
+  "topics": {
+    "shortlist": "Shortlist",
+    "chat": "Hilfe-Chat",
+    "theme": "Farbschema",
+    "language": "Sprache",
+    "navigation": "Navigation",
+    "projects": "Projekte",
+    "blog": "Blog",
+    "contact": "Kontakt",
+    "mobile": "Mobil / Tablet",
+    "technologies": "Technologien",
+    "availability": "Verfügbarkeit",
+    "about": "Über Dirk"
+  }
+}

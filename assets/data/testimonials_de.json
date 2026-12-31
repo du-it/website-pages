@@ -1,0 +1,63 @@
+{
+  "_readme": [
+    "=== ANLEITUNG FÜR REFERENZEN ===",
+    "Jeder Eintrag entspricht einer Karte in der Testimonials-Sektion.",
+    "id: Eindeutiger Schlüssel (muss in allen Sprachdateien identisch sein).",
+    "company: Firmenname (wird als Überschrift der Karte gezeigt).",
+    "branch: Branche oder Kontext (wird als Eyebrow gezeigt).",
+    "project: Projektname (nur intern, für Moderation).",
+    "quote: Kurzes Zitat (max. 1 Satz), wird auf der Karte angezeigt.",
+    "excerpt: Kuratierter Auszug (2-4 Sätze), wird im Modal angezeigt.",
+    "tech: Liste der eingesetzten Technologien (wird als Tags gezeigt).",
+    "",
+    "WICHTIG: Keine personenbezogenen Daten der Referenzgeber (Name, E-Mail,",
+    "Telefon) in dieser Datei. Vollständige Referenzschreiben nur auf Anfrage."
+  ],
+  "testimonials": [
+    {
+      "id": "atos-transnetbw",
+      "company": "TransnetBW (ATOS)",
+      "branch": "Energiewirtschaft",
+      "project": "Redispatch 2.0",
+      "quote": "Maßgeblich zum Projekterfolg beigetragen.",
+      "excerpt": "Implementierung von REST-Schnittstellen in einer bestehenden Microservice-Architektur für einen Übertragungsnetzbetreiber. Hervorgehoben wurden die schnelle Einarbeitung, die selbstständige Umsetzung und die Unterstützung in angrenzenden Bereichen (Krypto-Baustein, Nachrichten-Backend, OnDemand).",
+      "tech": ["Java 11/17", "Spring Boot", "OpenShift", "Cassandra", "AWS"]
+    },
+    {
+      "id": "postcon",
+      "company": "Postcon",
+      "branch": "Logistik",
+      "project": "Wissenswiederherstellung",
+      "quote": "Systeme gerettet und erweitert: Wir empfehlen ihn ausdrücklich weiter.",
+      "excerpt": "Wiederherstellung kritischer Softwaresysteme nach dem unvorhergesehenen Verlust wichtiger Wissensträger. Softwareanalyse, fachliche Einordnung, Refactoring, Einführung automatisierter Tests und eines modernen Build-Prozesses mit Maven – umgesetzt in einem Scrum-Prozess.",
+      "tech": ["Java", "Maven", "Scrum", "Refactoring", "TDD"]
+    },
+    {
+      "id": "quarters",
+      "company": "Medici Living Group / Quarters",
+      "branch": "Co-Living",
+      "project": "CRM-Integration",
+      "quote": "Genau der richtige Entwickler für unser Team.",
+      "excerpt": "Dringende Integration des CRM-Systems HubSpot mit dem Backend-System QBee. Übernahme der Verantwortung, schnelle Einarbeitung in die bestehende Microservice-Architektur und enge, vertrauensvolle Zusammenarbeit mit dem Team.",
+      "tech": ["Java 12", "HubSpot", "Microservices", "API", "Backend"]
+    },
+    {
+      "id": "t-systems",
+      "company": "T-Systems",
+      "branch": "Telekommunikation",
+      "project": "EOBR / Geofencing",
+      "quote": "Ein wahrer Experte im Bereich der Java-Entwicklung.",
+      "excerpt": "Entwicklung von Webapplikationen mit Geofencing, SOAP, JPA und PostgreSQL/MySQL. Proaktive Einbringung konstruktiver Ideen und neuer Konzepte, sehr gute Integration ins Team und ruhige, gelassene Kommunikation auch in kritischen Situationen.",
+      "tech": ["Java", "Spring", "SOAP", "JPA", "PostgreSQL"]
+    },
+    {
+      "id": "volkswagen",
+      "company": "Volkswagen",
+      "branch": "Automotive",
+      "project": "ConnectedVan",
+      "quote": "Würden jederzeit auf seine Leistungen zurückgreifen.",
+      "excerpt": "Webautomatisierung für eine automatische Jira-Ticket-Synchronisation mit einem internen Ticket-System. Vollwertige Remote-Integration ins Entwicklungsteam mit zielorientierter, offener und wertschätzender Kommunikation.",
+      "tech": ["Java", "Spring Boot", "SOAP", "Jira"]
+    }
+  ]
+}

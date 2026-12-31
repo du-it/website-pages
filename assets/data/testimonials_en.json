@@ -1,0 +1,56 @@
+{
+  "_readme": [
+    "=== GUIDE FOR TESTIMONIALS ===",
+    "Each entry corresponds to a card in the testimonials section.",
+    "The 'id' field MUST be identical across all language files.",
+    "Do NOT include personal data of the reference authors (name, email, phone).",
+    "Full reference letters are available on request only."
+  ],
+  "testimonials": [
+    {
+      "id": "atos-transnetbw",
+      "company": "TransnetBW (ATOS)",
+      "branch": "Energy",
+      "project": "Redispatch 2.0",
+      "quote": "Contributed significantly to the project's success.",
+      "excerpt": "Implementation of REST interfaces within an existing microservice architecture for a transmission system operator. Highlighted for fast onboarding, independent implementation, and support in adjacent areas (crypto component, message backend, on-demand).",
+      "tech": ["Java 11/17", "Spring Boot", "OpenShift", "Cassandra", "AWS"]
+    },
+    {
+      "id": "postcon",
+      "company": "Postcon",
+      "branch": "Logistics",
+      "project": "Knowledge Recovery",
+      "quote": "Systems saved and expanded: We highly recommend him without reservation.",
+      "excerpt": "Recovery of critical software systems after the unexpected loss of key knowledge holders. Software analysis, technical classification, refactoring, introduction of automated tests and a modern build process with Maven – executed within a Scrum process.",
+      "tech": ["Java", "Maven", "Scrum", "Refactoring", "TDD"]
+    },
+    {
+      "id": "quarters",
+      "company": "Medici Living Group / Quarters",
+      "branch": "Co-Living",
+      "project": "CRM Integration",
+      "quote": "Exactly the right developer for our team.",
+      "excerpt": "Urgent integration of the HubSpot CRM system with the QBee backend. Full ownership, fast onboarding into the existing microservice architecture, and close, trusting collaboration with the team.",
+      "tech": ["Java 12", "HubSpot", "Microservices", "API", "Backend"]
+    },
+    {
+      "id": "t-systems",
+      "company": "T-Systems",
+      "branch": "Telecommunications",
+      "project": "EOBR / Geofencing",
+      "quote": "A true expert in Java development.",
+      "excerpt": "Development of web applications with geofencing, SOAP, JPA, and PostgreSQL/MySQL. Proactive contribution of constructive ideas and new concepts, excellent team integration, and calm communication even in critical situations.",
+      "tech": ["Java", "Spring", "SOAP", "JPA", "PostgreSQL"]
+    },
+    {
+      "id": "volkswagen",
+      "company": "Volkswagen",
+      "branch": "Automotive",
+      "project": "ConnectedVan",
+      "quote": "We would rely on his services again at any time.",
+      "excerpt": "Web automation for automatic Jira ticket synchronization with an internal ticketing system. Full remote integration into the development team with goal-oriented, open, and appreciative communication.",
+      "tech": ["Java", "Spring Boot", "SOAP", "Jira"]
+    }
+  ]
+}
